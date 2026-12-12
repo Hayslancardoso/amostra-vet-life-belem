@@ -187,7 +187,8 @@
       }).join('') + '</div></div>' : '');
 
     var nots = db.get('notificacoes');
-    $('v-not-n').textContent = nots.filter(function (n) { return n.novo; }).length + ' novas';
+    var nNov = nots.filter(function (n) { return n.novo; }).length;
+    $('v-not-n').textContent = nNov + (nNov === 1 ? ' nova' : ' novas');
     $('v-not').innerHTML = nots.map(function (n) {
       return '<div class="notif' + (n.novo ? ' novo' : '') + '"><span class="bola ' + (n.ic === 'syringe' ? 'coral' : n.ic === 'message' ? 'pet' : n.ic === 'droplet' ? 'sol' : 'verde') + '" style="display:grid;place-items:center">' + icon(n.ic) + '</span><span><b>' + esc(n.t) + '</b><small>' + esc(n.d) + '</small></span><span class="h">' + esc(n.h) + '</span></div>';
     }).join('');

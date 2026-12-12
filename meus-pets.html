@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meus pets e carteirinha de vacinação · Vet Life Belém/PA</title>
+<meta name="description" content="Cadastre seus pets com foto, espécie e idade e acompanhe a carteirinha digital de vacinação com as próximas doses.">
+<meta name="theme-color" content="#0E5E6F">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>if(!localStorage.getItem('vetlife_user')&&!/[?&]demo=1/.test(location.search))location.replace('login.html?volta='+encodeURIComponent((location.pathname.split('/').pop()||'index.html')+location.search));</script>
+</head>
+<body>
+<main>
+  <section class="pg-cab simples" style="padding-bottom:40px">
+    <div class="wrap">
+      <div>
+        <span class="etiqueta rv"><i data-pata></i>Meus pets</span>
+        <h1 class="rv d1">A turma toda, com as vacinas <span class="realce">em dia.</span></h1>
+        <p class="lead rv d2">Cadastre cada pet com foto, espécie e idade. A carteirinha digital mostra o que já foi aplicado e as próximas doses.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap pets-grid">
+      <div>
+        <div class="lista-pets" id="lista"></div>
+        <form class="cartao form-pet rv" id="form-pet" novalidate>
+          <h3 style="display:flex;gap:10px;align-items:center"><i data-ic="plus"></i>Cadastrar pet</h3>
+          <div class="foto-up">
+            <label class="previa" for="foto" id="previa" title="Escolher foto"><i data-ic="camera"></i></label>
+            <div><b>Foto do pet</b><br><small style="color:var(--suave);font-weight:600">Opcional. Fica só neste navegador.</small><input type="file" id="foto" accept="image/*"></div>
+          </div>
+          <div class="campo" data-campo="nome"><label for="p-nome">Nome</label><input id="p-nome" placeholder="Ex.: Paçoca"><span class="msg"><i data-ic="alert"></i><span></span></span></div>
+          <div class="campo"><label>Espécie</label>
+            <div class="esp-esc">
+              <label><input type="radio" name="esp" value="cao" checked><span><i data-ic="dog"></i>Cão</span></label>
+              <label><input type="radio" name="esp" value="gato"><span><i data-ic="cat"></i>Gato</span></label>
+              <label><input type="radio" name="esp" value="outro"><span><i data-ic="paw"></i>Outro</span></label>
+            </div>
+          </div>
+          <div class="campo"><label for="p-raca">Raça</label><input id="p-raca" placeholder="Ex.: Shih-tzu ou SRD"></div>
+          <div class="linha-2">
+            <div class="campo" data-campo="idade"><label for="p-idade">Idade</label><div class="idade-in"><input id="p-idade" type="number" min="0" max="30" inputmode="numeric" placeholder="2"><select id="p-idadeu" aria-label="Unidade da idade"><option value="anos">anos</option><option value="meses">meses</option></select></div><span class="msg"><i data-ic="alert"></i><span></span></span></div>
+            <div class="campo"><label for="p-sexo">Sexo</label><select id="p-sexo"><option>Macho</option><option>Fêmea</option></select></div>
+          </div>
+          <div class="campo"><label for="p-peso">Peso (opcional)</label><input id="p-peso" placeholder="Ex.: 8 kg"></div>
+          <button class="btn btn-pata" style="width:100%" type="submit"><i data-ic="paw"></i>Salvar pet<i data-pata></i></button>
+          <p style="font-size:.82rem;color:var(--suave);margin:12px 0 0">Ao salvar, criamos o calendário de vacinas sugerido para a espécie (exemplo).</p>
+        </form>
+      </div>
+      <div id="detalhe"></div>
+    </div>
+  </section>
+</main>
+
+<script src="js/app.js"></script>
+<script>
+(function () {
+  if (!window.VL || !VL.auth.user()) return;
+  var db = VL.db, vac = VL.vac, esc = VL.esc, icon = VL.icon, fmt = VL.fmt;
+  var $ = function (id) { return document.getElementById(id); };
+  var sel = VL.qs.get('pet'), fotoData = null, form = $('form-pet');
+
+  function render() {
+    var pets = db.get('pets');
+    if (!pets.some(function (p) { return p.id === sel; })) sel = pets[0] ? pets[0].id : null;
+    $('lista').innerHTML = pets.map(function (p) {
+      var v = vac.proxima(p.id), s = v ? vac.status(v) : null;
+      return '<button type="button" class="pet-linha' + (p.id === sel ? ' on' : '') + '" data-sel="' + p.id + '">' + VL.avatarPet(p) + '<span><b>' + esc(p.nome) + '</b><small>' + fmt.especie(p.especie) + ' · ' + fmt.idade(p) + '</small></span>' + (s ? '<span class="chip ' + s.k + '">' + (s.k === 'ok' ? 'Em dia' : s.k === 'venc' ? 'Atrasada' : s.k === 'pend' ? 'A aplicar' : 'Vence logo') + '</span>' : '') + '</button>';
+    }).join('');
+    var p = db.pet(sel);
+    if (!p) { $('detalhe').innerHTML = '<div class="vazio-box">' + VL.mascote() + '<h3>Nenhum pet por aqui ainda</h3><p style="color:var(--suave)">Cadastre o primeiro no formulário ao lado.</p></div>'; return; }
+    var vs = vac.doPet(p.id), atras = vs.filter(function (v) { return vac.status(v).k !== 'ok'; }).length;
+    $('detalhe').innerHTML = VL.carteira(p, true) +
+      '<div class="cart-acoes no-print"><a class="btn" href="agenda.html?tipo=vacina&pet=' + p.id + '">' + icon('syringe') + 'Agendar vacina</a>' +
+      '<a class="btn btn-pet" href="agenda.html?tipo=' + (p.especie === 'gato' ? 'consulta' : 'banho') + '&pet=' + p.id + '">' + icon(p.especie === 'gato' ? 'steth' : 'droplet') + (p.especie === 'gato' ? 'Agendar consulta' : 'Agendar banho') + '</a>' +
+      '<button class="btn btn-linha" id="imprimir">' + icon('printer') + 'Imprimir</button><button class="btn btn-linha" id="remover" style="--fg:var(--coral-e)">' + icon('x') + 'Remover</button></div>' +
+      '<div class="aviso no-print" style="margin-top:20px">' + icon(atras ? 'alert' : 'info') + '<span>' + (atras ? esc(p.nome) + ' tem ' + atras + (atras === 1 ? ' vacina que pede' : ' vacinas que pedem') + ' atenção. Use ' + '<b>agendar</b> na linha da vacina ou <b>registrar</b> para marcar uma dose como aplicada (demonstração).' : 'Tudo em dia com ' + esc(p.nome) + '! Toque no sino de cada vacina para criar um lembrete no Google Agenda.') + ' O calendário de vacinas é um exemplo; quem define o protocolo é o veterinário.</span></div>';
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.sel) { sel = b.dataset.sel; render(); if (innerWidth < 1120) $('detalhe').scrollIntoView({ behavior: 'smooth' }); }
+    else if (b.dataset.reg) { vac.registrar(b.dataset.reg); render(); VL.notify('Dose registrada. Próxima em 1 ano.'); }
+    else if (b.id === 'imprimir') window.print();
+    else if (b.id === 'remover') {
+      var p = db.pet(sel);
+      var m = VL.modal('<h3>Remover ' + esc(p.nome) + '?</h3><p style="color:var(--suave)">A carteirinha e os lembretes desse pet saem deste navegador.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-em" id="ok-rem">Remover</button><button class="btn btn-linha" id="nao-rem">Cancelar</button></div>');
+      m.querySelector('#nao-rem').onclick = m.fechar;
+      m.querySelector('#ok-rem').onclick = function () {
+        db.set('pets', db.get('pets').filter(function (x) { return x.id !== p.id; }));
+        db.set('vacinas', db.get('vacinas').filter(function (x) { return x.petId !== p.id; }));
+        db.set('lembretes', db.get('lembretes').filter(function (x) { return x.petId !== p.id; }));
+        m.fechar(); sel = null; render(); VL.notify(p.nome + ' foi removido.', 'info');
+      };
+    }
+  });
+
+  $('foto').addEventListener('change', function () {
+    var f = this.files[0]; if (!f) return;
+    VL.lerFoto(f, function (data) { fotoData = data; $('previa').innerHTML = '<img src="' + data + '" alt="Prévia da foto">'; });
+  });
+
+  function marca(campo, msg) { var c = form.querySelector('[data-campo="' + campo + '"]'); c.classList.toggle('erro', !!msg); c.querySelector('.msg span').textContent = msg || ''; return !msg; }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nome = $('p-nome').value.trim(), idade = $('p-idade').value, un = $('p-idadeu').value;
+    var ok1 = marca('nome', !nome ? 'Qual é o nome do pet?' : '');
+    var ok2 = marca('idade', idade === '' ? 'Informe a idade.' : (+idade < 0 || +idade > (un === 'meses' ? 24 : 30)) ? 'Idade fora do esperado.' : '');
+    if (!ok1 || !ok2) { VL.notify('Confira os campos destacados.', 'erro'); return; }
+    var pet = { id: 'p' + Date.now(), nome: nome, especie: form.esp.value, raca: $('p-raca').value.trim(), idadeN: +idade, idadeU: un, sexo: $('p-sexo').value, peso: $('p-peso').value.trim(), foto: fotoData };
+    var l = db.get('pets'); l.push(pet); db.set('pets', l);
+    vac.criarProtocolo(pet);
+    sel = pet.id; fotoData = null; form.reset(); $('previa').innerHTML = icon('camera');
+    render(); VL.notify(pet.nome + ' foi cadastrado com a carteirinha de vacinas.');
+    $('detalhe').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  $('p-nome').addEventListener('input', function () { if (this.value.trim()) marca('nome', ''); });
+  $('p-idade').addEventListener('input', function () { if (this.value !== '') marca('idade', ''); });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contato · Vet Life Centro Veterinário · Belém/PA</title>
+<meta name="description" content="Fale com a Vet Life Centro Veterinário em Belém/PA. Horários, Instagram e formulário de contato.">
+<meta name="theme-color" content="#0E5E6F">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>if(!localStorage.getItem('vetlife_user')&&!/[?&]demo=1/.test(location.search))location.replace('login.html?volta='+encodeURIComponent((location.pathname.split('/').pop()||'index.html')+location.search));</script>
+</head>
+<body>
+<main>
+  <section class="pg-cab simples">
+    <div class="wrap">
+      <div>
+        <span class="etiqueta rv"><i data-pata></i>Contato</span>
+        <h1 class="rv d1">Fala com a gente, <span class="realce">sem fila.</span></h1>
+        <p class="lead rv d2">Dúvida sobre consulta, vacina ou banho? Mande uma mensagem e a equipe responde no horário de atendimento.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" style="padding-top:0">
+    <div class="wrap contato-grid">
+      <div class="info-cards">
+        <a class="info-card rv" href="https://www.instagram.com/vetlifebelem/" target="_blank" rel="noopener"><span class="bola coral" style="display:grid;place-items:center"><i data-ic="insta"></i></span><div><b>@vetlifebelem</b><span>Instagram oficial, com novidades e bastidores.</span></div></a>
+        <a class="info-card rv d1" href="https://linktr.ee/vetlifebelem" target="_blank" rel="noopener"><span class="bola verde" style="display:grid;place-items:center"><i data-ic="link"></i></span><div><b>Todos os links</b><span>linktr.ee/vetlifebelem</span></div></a>
+        <div class="info-card rv d2"><span class="bola sol" style="display:grid;place-items:center"><i data-ic="clock"></i></span><div><b>Horários</b><span>Seg a sex, 8h às 20h<br>Sábado, 8h às 17h<br>Internação 24h</span></div></div>
+        <a class="info-card rv d2" href="https://www.google.com/maps/search/?api=1&amp;query=Vet+Life+Centro+Veterin%C3%A1rio+Bel%C3%A9m" target="_blank" rel="noopener"><span class="bola pet" style="display:grid;place-items:center"><i data-ic="pin"></i></span><div><b>Belém/PA</b><span>Abrir no Google Maps</span></div></a>
+        <button class="info-card rv d3" data-chat style="border:0;text-align:left;cursor:pointer;font:inherit;width:100%"><span class="bola verde" style="display:grid;place-items:center"><i data-ic="message"></i></span><div><b>Conversa rápida</b><span>Chat de demonstração, sem envio real.</span></div></button>
+        <div class="mapa-falso rv d3" aria-label="Mapa ilustrativo">
+          <svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="230" fill="#E6F1EC"/>
+            <path d="M-10 160 C 80 140 120 190 210 170 S 340 120 420 140 L420 240 L-10 240Z" fill="#CFE6EE"/>
+            <g stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round"><path d="M-10 70 L420 95"/><path d="M120 -10 L150 240"/><path d="M290 -10 L260 240"/></g>
+            <g stroke="#fff" stroke-width="6" fill="none" opacity=".8"><path d="M-10 30 L420 40"/><path d="M40 -10 L60 240"/><path d="M210 -10 L205 240"/><path d="M360 -10 L350 240"/></g>
+            <g fill="#BFE0CC"><rect x="160" y="110" width="34" height="30" rx="6"/><rect x="70" y="100" width="40" height="34" rx="6"/><rect x="300" y="40" width="44" height="40" rx="6"/><rect x="220" y="104" width="30" height="40" rx="6"/></g>
+          </svg>
+          <span class="mapa-pin"><img src="img/logo-mark.png" alt=""></span>
+        </div>
+        <small style="color:var(--suave);font-weight:600">Mapa ilustrativo. O endereço exato fica no Google Maps.</small>
+      </div>
+
+      <form class="cartao rv d1" id="f-contato" novalidate>
+        <h2 style="font-size:1.8rem;margin-top:0">Envie sua mensagem</h2>
+        <p style="color:var(--suave);margin-top:-6px">Demonstração: a mensagem fica só neste navegador.</p>
+        <div class="linha-2">
+          <div class="campo" data-campo="nome"><label for="c-nome">Seu nome</label><input id="c-nome" autocomplete="name" placeholder="Seu nome"><span class="msg"><i data-ic="alert"></i><span></span></span></div>
+          <div class="campo" data-campo="email"><label for="c-email">E-mail</label><input id="c-email" type="email" autocomplete="email" placeholder="voce@exemplo.com"><span class="msg"><i data-ic="alert"></i><span></span></span></div>
+        </div>
+        <div class="linha-2">
+          <div class="campo"><label for="c-pet">Nome do pet</label><input id="c-pet" placeholder="Ex.: Thor"></div>
+          <div class="campo"><label for="c-assunto">Assunto</label><select id="c-assunto"><option>Consulta</option><option>Vacinas</option><option>Banho &amp; tosa</option><option>Planos de saúde</option><option>Internação</option><option>Outro assunto</option></select></div>
+        </div>
+        <div class="campo" data-campo="mensagem"><label for="c-msg">Mensagem</label><textarea id="c-msg" placeholder="Conte o que está acontecendo com seu pet"></textarea><span class="msg"><i data-ic="alert"></i><span></span></span></div>
+        <button class="btn btn-pata btn-lg" type="submit" style="width:100%"><i data-ic="send"></i>Enviar mensagem</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="secao fundo-menta">
+    <div class="wrap" style="max-width:860px">
+      <div class="secao-cab rv"><span class="etiqueta"><i data-pata></i>Dúvidas comuns</span><h2>Antes de você perguntar</h2></div>
+      <div class="acord rv">
+        <div class="acord-item"><button aria-expanded="false">Preciso agendar ou posso chegar?<i data-ic="down"></i></button><div class="acord-corpo"><div><p>Pelo site você escolhe dia e horário e já sai com o lembrete no Google Agenda. Em emergência, venha direto.</p></div></div></div>
+        <div class="acord-item"><button aria-expanded="false">Vocês atendem gatos?<i data-ic="down"></i></button><div class="acord-corpo"><div><p>Sim. Cães e gatos, com cuidado extra para os felinos ficarem tranquilos.</p></div></div></div>
+        <div class="acord-item"><button aria-expanded="false">A internação funciona de madrugada?<i data-ic="down"></i></button><div class="acord-corpo"><div><p>Sim, a internação é 24h, com a equipe acompanhando os pacientes internados.</p></div></div></div>
+        <div class="acord-item"><button aria-expanded="false">Como recebo lembrete de vacina?<i data-ic="down"></i></button><div class="acord-corpo"><div><p>Cadastre seu pet em “Meus pets”. A carteirinha digital mostra as próximas doses e você adiciona cada lembrete ao Google Agenda.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="js/app.js"></script>
+<script>
+(function () {
+  if (!window.VL || !VL.auth.user()) return;
+  var u = VL.auth.user(), f = document.getElementById('f-contato');
+  document.getElementById('c-nome').value = u.nome || '';
+  document.getElementById('c-email').value = u.email || '';
+  var pets = VL.db.get('pets') || [];
+  if (pets[0]) document.getElementById('c-pet').value = pets[0].nome;
+  if (VL.qs.get('assunto')) document.getElementById('c-assunto').value = VL.qs.get('assunto');
+
+  function marca(nome, txt) {
+    var c = f.querySelector('[data-campo="' + nome + '"]');
+    c.classList.toggle('erro', !!txt); c.classList.toggle('certo', !txt);
+    c.querySelector('.msg span').textContent = txt || '';
+    return !txt;
+  }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nome = document.getElementById('c-nome').value.trim(),
+        email = document.getElementById('c-email').value.trim(),
+        msg = document.getElementById('c-msg').value.trim();
+    var ok = [
+      marca('nome', nome.length < 2 ? 'Diga seu nome para a gente te chamar direitinho.' : ''),
+      marca('email', !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? 'Confira o e-mail, parece que falta algo.' : ''),
+      marca('mensagem', msg.length < 10 ? 'Escreva pelo menos uma frase curta.' : '')
+    ].every(Boolean);
+    if (!ok) { var x = f.querySelector('.erro input, .erro textarea'); if (x) x.focus(); return; }
+    var assunto = document.getElementById('c-assunto').value, pet = document.getElementById('c-pet').value.trim();
+    var n = VL.db.get('notificacoes');
+    n.unshift({ t: 'Novo contato pelo site', d: nome.split(' ')[0] + ' · ' + assunto + (pet ? ' · ' + pet : ''), h: 'agora', ic: 'mail', novo: true });
+    VL.db.set('notificacoes', n.slice(0, 12));
+    var m = VL.modal('<div class="sucesso"><i data-mascote></i><h2>Mensagem recebida!</h2><p>Obrigado, ' + VL.esc(nome.split(' ')[0]) + '. Em um site real, a equipe responderia por aqui. Nesta demonstração nada foi enviado: a mensagem apareceu só nas notificações do painel da clínica.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px"><a class="btn btn-pet" href="painel.html?visao=clinica"><i data-ic="bell"></i>Ver no painel da clínica</a><button class="btn btn-linha" data-fechar>Fechar</button></div></div>');
+    VL.hydrate(m);
+    var b = m.querySelector('[data-fechar]'); if (b) b.addEventListener('click', m.fechar);
+    VL.notify('Mensagem registrada (demonstração).', 'ok');
+    document.getElementById('c-msg').value = '';
+    f.querySelectorAll('.campo').forEach(function (c) { c.classList.remove('certo'); });
+  });
+})();
+</script>
+</body>
+</html>

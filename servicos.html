@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serviços veterinários · Vet Life Belém/PA</title>
+<meta name="description" content="Consultas, vacinas, cirurgias, internação 24h, banho e tosa e pet shop para cães e gatos na Vet Life, em Belém/PA.">
+<meta name="theme-color" content="#0E5E6F">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>if(!localStorage.getItem('vetlife_user')&&!/[?&]demo=1/.test(location.search))location.replace('login.html?volta='+encodeURIComponent((location.pathname.split('/').pop()||'index.html')+location.search));</script>
+</head>
+<body>
+<main>
+  <section class="pg-cab">
+    <div class="wrap">
+      <div>
+        <span class="etiqueta rv"><i data-pata></i>Serviços</span>
+        <h1 class="rv d1">Do check-up à <span class="realce">internação 24h.</span></h1>
+        <p class="lead rv d2">Consultas, cirurgias, internação 24h, vacinas e pet shop, como a Vet Life já oferece. Filtre por espécie ou tipo e agende direto.</p>
+      </div>
+      <div class="foto-cab rv d2"><div class="hero-blob"></div><div class="hero-img"><img src="img/consulta.webp" alt="Veterinária examinando um dachshund"></div></div>
+    </div>
+  </section>
+
+  <section class="secao" style="padding-top:30px">
+    <div class="wrap">
+      <div class="filtros rv" id="filtros">
+        <button type="button" class="filtro on" data-f="todos"><i data-ic="paw"></i>Todos</button>
+        <button type="button" class="filtro" data-f="cao"><i data-ic="dog"></i>Cães</button>
+        <button type="button" class="filtro" data-f="gato"><i data-ic="cat"></i>Gatos</button>
+        <button type="button" class="filtro" data-f="clinica"><i data-ic="steth"></i>Clínica</button>
+        <button type="button" class="filtro" data-f="estetica"><i data-ic="droplet"></i>Estética</button>
+      </div>
+      <div class="servicos-lista" id="lista">
+        <article class="serv-foto rv" data-esp="cao gato" data-cat="clinica"><div class="img"><img src="img/consulta.webp" alt="Veterinária com dachshund" loading="lazy"><span class="chip">Cães e gatos</span></div><div class="corpo"><h3>Consulta clínica</h3><p>Avaliação completa, orientação de alimentação e plano de cuidados.</p><div class="pe"><b>a partir de R$ 160</b><a class="link-seta" href="agenda.html?tipo=consulta&serv=consulta">Agendar<i data-ic="arrow"></i></a></div></div></article>
+        <article class="serv-foto rv d1" data-esp="gato" data-cat="clinica"><div class="img"><img src="img/gato-consulta.webp" alt="Gato branco no colo da veterinária" loading="lazy"><span class="chip">Gatos</span></div><div class="corpo"><h3>Consulta felina</h3><p>Manejo gentil, sem pressa e longe do barulho dos cães.</p><div class="pe"><b>a partir de R$ 170</b><a class="link-seta" href="agenda.html?tipo=consulta&serv=felina">Agendar<i data-ic="arrow"></i></a></div></div></article>
+        <article class="serv-foto rv d2" data-esp="cao gato" data-cat="clinica"><div class="img"><img src="img/vacina.webp" alt="Mãos com luvas segurando a patinha de um cachorro" loading="lazy"><span class="chip">Cães e gatos</span></div><div class="corpo"><h3>Vacinas</h3><p>Protocolo completo e carteirinha digital com lembrete da próxima dose.</p><div class="pe"><b>a partir de R$ 80</b><a class="link-seta" href="agenda.html?tipo=vacina">Agendar<i data-ic="arrow"></i></a></div></div></article>
+        <article class="serv-foto rv" data-esp="cao gato" data-cat="clinica"><div class="img"><img src="img/equipe.webp" alt="Veterinária de máscara com um corgi" loading="lazy"><span class="chip">Cães e gatos</span></div><div class="corpo"><h3>Cirurgias</h3><p>Castração e cirurgias gerais com monitoramento e pós-operatório acompanhado.</p><div class="pe"><b>sob avaliação</b><a class="link-seta" href="agenda.html?tipo=consulta&serv=consulta">Avaliar<i data-ic="arrow"></i></a></div></div></article>
+        <article class="serv-foto rv d1" data-esp="cao gato" data-cat="clinica"><div class="img"><img src="img/internacao.webp" alt="Filhote descansando em um leito" loading="lazy"><span class="chip">24 horas</span></div><div class="corpo"><h3>Internação 24h</h3><p>Plantão dia e noite, com boletim de saúde para o tutor.</p><div class="pe"><b>conforme o caso</b><a class="link-seta" href="emergencia.html">Emergência<i data-ic="arrow"></i></a></div></div></article>
+        <article class="serv-foto rv d2" data-esp="cao gato" data-cat="clinica"><div class="img"><img src="img/amigos.webp" alt="Cão e gato juntos na grama" loading="lazy"><span class="chip">Pets acima de 7 anos</span></div><div class="corpo"><h3>Check-up sênior</h3><p>Consulta e exames de rotina para o vovô e a vovó de quatro patas.</p><div class="pe"><b>a partir de R$ 290</b><a class="link-seta" href="agenda.html?tipo=consulta&serv=checkup">Agendar<i data-ic="arrow"></i></a></div></div></article>
+        <article class="serv-foto rv" data-esp="cao gato" data-cat="estetica"><div class="img"><img src="img/banho.webp" alt="Cachorro no banho" loading="lazy"><span class="chip">Cães e gatos</span></div><div class="corpo"><h3>Banho</h3><p>Shampoo hipoalergênico, secagem morna e perfume suave.</p><div class="pe"><b>a partir de R$ 65</b><a class="link-seta" href="banho-tosa.html">Ver preços<i data-ic="arrow"></i></a></div></div></article>
+        <article class="serv-foto rv d1" data-esp="cao" data-cat="estetica"><div class="img"><img src="img/tosa.webp" alt="Lulu da pomerânia sendo escovado" loading="lazy"><span class="chip">Cães</span></div><div class="corpo"><h3>Tosa</h3><p>Higiênica ou completa, na máquina ou na tesoura.</p><div class="pe"><b>a partir de R$ 95</b><a class="link-seta" href="agenda.html?tipo=banho&serv=tosa">Agendar<i data-ic="arrow"></i></a></div></div></article>
+        <article class="serv-foto rv d2" data-esp="cao gato" data-cat="estetica"><div class="img" style="background:var(--sol-c)"><i data-ic="bag" class="ic-grande"></i><span class="chip">Loja</span></div><div class="corpo"><h3>Pet shop</h3><p>Rações, petiscos, acessórios e medicamentos indicados pela equipe.</p><div class="pe"><b>na clínica</b><button class="link-seta" data-chat style="background:none;border:0;cursor:pointer;font:inherit;font-weight:800">Perguntar<i data-ic="arrow"></i></button></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao fundo-branco">
+    <div class="wrap">
+      <div class="secao-cab centro rv"><span class="etiqueta"><i data-pata></i>Tabela</span><h2>Valores de referência</h2><p>Valores de exemplo para esta demonstração.</p></div>
+      <div class="tabela-precos" id="precos"></div>
+    </div>
+  </section>
+
+  <section class="secao" style="padding-top:60px;padding-bottom:20px">
+    <div class="wrap">
+      <div class="faixa-em rv" style="background:var(--verde)">
+        <span class="bola" style="display:grid;place-items:center"><i data-ic="calendar" style="animation:none"></i></span>
+        <div><h2>Escolheu? Agende em 1 minuto.</h2><p>Tipo, pet, profissional, dia e horário. E vai direto para o seu Google Agenda.</p></div>
+        <a class="btn btn-branco btn-lg" href="agenda.html"><i data-ic="calendar"></i>Agendar agora</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="js/app.js"></script>
+<script>
+(function () {
+  if (!window.VL || !VL.auth.user()) return;
+  var grupos = [['consulta', 'Consultas', 'steth'], ['vacina', 'Vacinas', 'syringe'], ['banho', 'Banho e tosa', 'droplet']];
+  document.getElementById('precos').innerHTML = grupos.map(function (g, i) {
+    return '<div class="cartao rv d' + (i + 1) + '"><h3><span class="bola ' + ['verde', 'sol', 'pet'][i] + '" style="width:44px;height:44px;border-radius:14px;display:grid;place-items:center">' + VL.icon(g[2]) + '</span>' + g[1] + '</h3><ul>' +
+      VL.db.get('servicos').filter(function (s) { return s.tipo === g[0]; }).map(function (s) { return '<li><span>' + VL.esc(s.nome) + '</span><b>' + VL.fmt.money(s.preco) + '</b></li>'; }).join('') + '</ul></div>';
+  }).join('');
+  var cards = document.querySelectorAll('#lista .serv-foto');
+  document.querySelectorAll('[data-f]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.dataset.f;
+      document.querySelectorAll('[data-f]').forEach(function (x) { x.classList.toggle('on', x === b); });
+      cards.forEach(function (c) {
+        var ok = f === 'todos' || (f === 'cao' || f === 'gato' ? c.dataset.esp.indexOf(f) > -1 : c.dataset.cat === f);
+        c.classList.toggle('some', !ok); if (ok) c.classList.add('in');
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

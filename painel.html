@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meu painel · Vet Life Belém/PA</title>
+<meta name="description" content="Painel da Vet Life: pets, lembretes e agendamentos do tutor, e a visão da clínica com agenda do dia, alertas de vacina e Google Agenda.">
+<meta name="theme-color" content="#0E5E6F">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>if(!localStorage.getItem('vetlife_user')&&!/[?&]demo=1/.test(location.search))location.replace('login.html?volta='+encodeURIComponent((location.pathname.split('/').pop()||'index.html')+location.search));</script>
+</head>
+<body>
+<main class="wrap" style="padding:30px 0 20px">
+  <div class="painel-cab">
+    <div>
+      <span class="etiqueta" id="cab-et"><i data-pata></i><span>Área do tutor</span></span>
+      <h1 id="cab-tit">Olá!</h1>
+      <p id="cab-sub"></p>
+    </div>
+    <div class="segmentado" role="tablist" aria-label="Escolher visão">
+      <button type="button" data-visao="tutor" role="tab"><i data-ic="paw"></i>Visão do tutor</button>
+      <button type="button" data-visao="clinica" role="tab"><i data-ic="steth"></i>Visão da clínica</button>
+    </div>
+  </div>
+
+  <!-- ===== tutor ===== -->
+  <div id="v-tutor">
+    <div class="kpis" id="kpi-tutor"></div>
+    <div class="painel-grid">
+      <div>
+        <div class="bloco">
+          <div class="bloco-cab"><h3><i data-ic="paw"></i>Meus pets</h3><a class="link-seta" href="meus-pets.html">Carteirinhas<i data-ic="arrow"></i></a></div>
+          <div class="meus-pets-mini" id="t-pets"></div>
+        </div>
+        <div class="bloco">
+          <div class="bloco-cab"><h3><i data-ic="calendar"></i>Próximos horários</h3><a class="btn btn-sm" href="agenda.html"><i data-ic="plus"></i>Agendar</a></div>
+          <div class="ag-lista" id="t-ags"></div>
+        </div>
+        <div class="bloco">
+          <div class="bloco-cab"><h3><i data-ic="clipboard"></i>Histórico</h3></div>
+          <ul class="historico" id="t-hist"></ul>
+        </div>
+      </div>
+      <div>
+        <div class="bloco">
+          <div class="bloco-cab"><h3><i data-ic="bell"></i>Lembretes</h3></div>
+          <div class="lembretes" id="t-lemb"></div>
+          <form id="f-lemb" style="display:grid;grid-template-columns:1fr auto auto;gap:8px;margin-top:14px" novalidate>
+            <input class="input" id="l-tit" placeholder="Novo lembrete (ex.: vermífugo)" aria-label="Título do lembrete" style="padding:10px 14px">
+            <input class="input" id="l-data" type="date" aria-label="Data do lembrete" style="padding:10px 10px;width:150px">
+            <button class="mini-btn" aria-label="Adicionar lembrete" style="background:var(--verde);color:#fff;width:44px">+</button>
+          </form>
+        </div>
+        <div class="bloco">
+          <div class="bloco-cab"><h3><i data-ic="syringe"></i>Vacinas que pedem atenção</h3></div>
+          <div class="lembretes" id="t-vac"></div>
+        </div>
+        <div class="bloco" id="t-plano"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== clínica ===== -->
+  <div id="v-clinica" class="oculto">
+    <div class="kpis" id="kpi-vet"></div>
+    <div class="painel-grid">
+      <div>
+        <div class="bloco">
+          <div class="bloco-cab"><h3><i data-ic="calendar"></i>Agenda de hoje</h3><button class="btn btn-sm btn-sol" id="simular"><i data-ic="sparkles"></i>Simular novo agendamento</button></div>
+          <div class="ag-lista" id="v-ags"></div>
+        </div>
+        <div class="bloco">
+          <div class="bloco-cab"><h3><i data-ic="syringe"></i>Vacinas vencendo (30 dias)</h3><span class="chip venc" id="v-vac-n"></span></div>
+          <table class="alertas"><thead><tr><th>Pet e tutor</th><th>Vacina</th><th>Vencimento</th><th><span class="sr">Ação</span></th></tr></thead><tbody id="v-vac"></tbody></table>
+        </div>
+        <div class="bloco">
+          <div class="bloco-cab"><h3><i data-ic="bed"></i>Internação 24h</h3><span class="chip">boletim de exemplo</span></div>
+          <div class="internados" id="v-int"></div>
+        </div>
+      </div>
+      <div>
+        <div class="bloco gcal-card" id="gcal"></div>
+        <div class="bloco">
+          <div class="bloco-cab"><h3><i data-ic="bell"></i>Notificações</h3><span class="chip" id="v-not-n"></span></div>
+          <div class="notifs" id="v-not"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="js/app.js"></script>
+<script>
+(function () {
+  if (!window.VL || !VL.auth.user()) return;
+  var db = VL.db, ag = VL.agenda, vac = VL.vac, esc = VL.esc, icon = VL.icon, fmt = VL.fmt;
+  var $ = function (id) { return document.getElementById(id); };
+  var u = VL.auth.user(), HOJE = VL.dia(0);
+  var TIPO_IC = { consulta: 'steth', vacina: 'syringe', banho: 'droplet' };
+  var visao = VL.qs.get('visao') === 'clinica' || (u.perfil === 'equipe' && VL.qs.get('visao') !== 'tutor') ? 'clinica' : 'tutor';
+  var gIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="#fff" stroke="#4285F4" stroke-width="2"/><path d="M3 7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v1H3z" fill="#4285F4"/><text x="12" y="18.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#EA4335" font-family="Arial,sans-serif">31</text></svg>';
+
+  function kpi(ic, cor, valor, rotulo) { return '<div class="kpi rv"><span class="bola ' + cor + '" style="display:grid;place-items:center">' + icon(ic) + '</span><span><b>' + valor + '</b><small>' + rotulo + '</small></span></div>'; }
+
+  /* ---------- tutor ---------- */
+  function tutor() {
+    var pets = db.get('pets'), meus = db.meusAgendamentos().filter(function (a) { return a.data >= HOJE; });
+    var atencao = [];
+    pets.forEach(function (p) { vac.doPet(p.id).forEach(function (v) { var s = vac.status(v); if (s.k !== 'ok') atencao.push({ p: p, v: v, s: s }); }); });
+    atencao.sort(function (a, b) { return a.v.proxima.localeCompare(b.v.proxima); });
+    var lemb = db.get('lembretes'), pend = lemb.filter(function (l) { return !l.feito; }).length;
+    $('kpi-tutor').innerHTML = kpi('paw', 'verde', pets.length, pets.length === 1 ? 'pet cadastrado' : 'pets cadastrados') +
+      kpi('calendar', 'sol', meus[0] ? fmt.curta(meus[0].data) : '—', meus[0] ? 'próximo horário · ' + meus[0].hora : 'nenhum horário marcado') +
+      kpi('syringe', 'coral', atencao.length, 'vacinas pedem atenção') + kpi('bell', 'pet', pend, 'lembretes pendentes');
+
+    $('t-pets').innerHTML = pets.map(function (p) {
+      var v = vac.proxima(p.id), s = v ? vac.status(v) : null;
+      return '<a class="pet-mini" href="meus-pets.html?pet=' + p.id + '">' + VL.avatarPet(p) + '<span><b>' + esc(p.nome) + '</b><small style="color:var(--suave);font-weight:700;font-size:.8rem">' + fmt.especie(p.especie) + ' · ' + fmt.idade(p) + '</small><br>' +
+        (s ? '<span class="chip ' + s.k + '">' + esc(v.nome.split(' (')[0]) + ': ' + s.t.toLowerCase() + '</span>' : '') + '</span></a>';
+    }).join('') || '<p>Nenhum pet ainda. <a href="meus-pets.html">Cadastre o primeiro</a>.</p>';
+
+    $('t-ags').innerHTML = meus.map(function (a) {
+      var s = db.servico(a.servId) || {}, p = db.prof(a.profId) || {};
+      return '<div class="ag-item"><span class="hora">' + a.hora + '<small>' + fmt.curta(a.data) + '</small></span><span><b>' + esc(a.petNome) + ' · ' + esc(s.nome) + '</b><span class="sub">' + esc(p.nome || '') + ' · ' + fmt.rel(a.data) + '</span></span>' +
+        '<span class="acoes"><a class="mini-btn" target="_blank" rel="noopener" href="' + ag.gcalUrl(a) + '" title="Adicionar ao Google Agenda" aria-label="Adicionar ao Google Agenda">' + icon('google') + '</a><button class="mini-btn" data-ics="' + a.id + '" title="Baixar .ics" aria-label="Baixar arquivo .ics">' + icon('download') + '</button><button class="mini-btn" data-cancel="' + a.id + '" title="Cancelar" aria-label="Cancelar horário">' + icon('x') + '</button></span></div>';
+    }).join('') || '<p class="horas-vazio">Nenhum horário marcado. <a href="agenda.html">Agendar agora</a></p>';
+
+    $('t-hist').innerHTML = db.get('historico').map(function (h) {
+      var p = db.pet(h.petId); return '<li><b>' + esc(h.titulo) + (p ? ' · ' + esc(p.nome) : '') + '</b><small>' + fmt.data(h.data) + ' · ' + esc(h.por) + '</small></li>';
+    }).join('');
+
+    $('t-lemb').innerHTML = lemb.slice().sort(function (a, b) { return a.data.localeCompare(b.data); }).map(function (l) {
+      return '<div class="lembrete' + (l.feito ? ' feito' : '') + '"><button class="check-btn" data-feito="' + l.id + '" aria-label="Marcar como feito">' + icon('check') + '</button><span class="txt"><b>' + esc(l.titulo) + '</b><small>' + fmt.data(l.data) + ' · ' + fmt.rel(l.data) + '</small></span>' +
+        '<a class="mini-btn" target="_blank" rel="noopener" href="' + ag.gcalLembrete(l.titulo, l.data, 'Lembrete do pet') + '" title="Adicionar ao Google Agenda" aria-label="Adicionar ao Google Agenda">' + icon('google') + '</a></div>';
+    }).join('');
+
+    $('t-vac').innerHTML = atencao.slice(0, 5).map(function (x) {
+      return '<div class="lembrete">' + VL.avatarPet(x.p) + '<span class="txt"><b>' + esc(x.v.nome) + ' · ' + esc(x.p.nome) + '</b><small><span class="chip ' + x.s.k + '">' + x.s.t + '</span></small></span>' +
+        '<a class="btn btn-sm" href="agenda.html?tipo=vacina&pet=' + x.p.id + '&serv=' + x.v.vacId + '">Agendar</a></div>';
+    }).join('') || '<p class="horas-vazio">Todas as vacinas em dia. 🎉</p>';
+
+    var pl = db.load().plano;
+    $('t-plano').innerHTML = pl ? '<div class="bloco-cab"><h3><i data-ic="shield"></i>Meu plano</h3><span class="chip ok">ativo (demonstração)</span></div><p style="margin:0"><b>' + esc(pl.nome) + '</b> para ' + esc(pl.pet) + '<br><small style="color:var(--suave);font-weight:700">' + esc(pl.preco) + ' · desde ' + fmt.data(pl.desde) + '</small></p>'
+      : '<div class="bloco-cab"><h3>' + icon('shield') + 'Plano de saúde pet</h3></div><p style="color:var(--suave);margin:0 0 14px">Consultas, vacinas e banhos com mensalidade fixa.</p><a class="btn btn-pet btn-sm" href="planos.html">Ver planos' + icon('arrow') + '</a>';
+    VL.hydrate($('t-plano'));
+  }
+
+  /* ---------- clínica ---------- */
+  function clinica() {
+    var hoje = db.get('agendamentos').filter(function (a) { return a.data === HOJE; }).sort(function (a, b) { return a.hora.localeCompare(b.hora); });
+    var alertas = vac.alertasClinica(), site = db.get('agendamentos').filter(function (a) { return a.origem === 'Site'; }).length;
+    $('kpi-vet').innerHTML = kpi('calendar', 'verde', hoje.length, 'atendimentos hoje') + kpi('bed', 'pet', db.get('internados').length, 'pets internados') +
+      kpi('syringe', 'coral', alertas.length, 'vacinas vencendo') + kpi('sparkles', 'sol', site, 'agendados pelo site');
+
+    var agora = new Date(), hAgora = VL.pad(agora.getHours()) + ':' + VL.pad(agora.getMinutes());
+    $('v-ags').innerHTML = hoje.map(function (a) {
+      var s = db.servico(a.servId) || {}, p = db.prof(a.profId) || {};
+      var tutor = a.tutor === '__user' ? u.nome : a.tutor, passou = a.hora < hAgora;
+      return '<div class="ag-item' + (a.novo ? ' novo' : '') + '" style="' + (passou ? 'opacity:.6' : '') + '"><span class="hora">' + a.hora + '<small>' + (passou ? 'atendido' : s.dur + ' min') + '</small></span>' +
+        '<span><b>' + esc(a.petNome) + ' · ' + esc(s.nome) + '</b><span class="sub">' + esc(tutor) + ' · <span style="color:' + (p.cor || '#555') + ';font-weight:800">' + esc(p.nome || '') + '</span></span></span>' +
+        '<span class="acoes"><span class="chip ' + s.tipo + '">' + icon(TIPO_IC[s.tipo]) + (a.origem || 'Site') + '</span><a class="mini-btn" target="_blank" rel="noopener" href="' + ag.gcalUrl(a) + '" title="Abrir no Google Agenda" aria-label="Abrir no Google Agenda">' + icon('google') + '</a></span></div>';
+    }).join('') || '<p class="horas-vazio">Nenhum atendimento hoje.</p>';
+
+    $('v-vac-n').textContent = alertas.length + ' pets';
+    $('v-vac').innerHTML = alertas.map(function (x, i) {
+      var n = VL.diffDias(x.vence), k = n < 0 ? 'venc' : 'breve';
+      return '<tr><td><div class="quem">' + VL.avatarPet({ nome: x.pet, especie: x.esp, foto: x.foto }) + '<span><b>' + esc(x.pet) + (x.seu ? ' <span class="chip ok" style="font-size:.68rem">seu pet</span>' : '') + '</b><small>' + esc(x.tutor) + '</small></span></div></td>' +
+        '<td>' + esc(x.vac) + '</td><td><span class="chip ' + k + '">' + (n < 0 ? 'venceu ' + fmt.rel(x.vence) : 'vence ' + fmt.rel(x.vence)) + '</span></td>' +
+        '<td><button class="btn btn-sm btn-linha" data-lembrar="' + i + '">' + icon('send') + 'Lembrar tutor</button></td></tr>';
+    }).join('');
+
+    $('v-int').innerHTML = db.get('internados').map(function (x) {
+      return '<div class="internado"><b>' + icon(x.esp === 'gato' ? 'cat' : 'dog') + esc(x.pet) + '</b><small>' + esc(x.motivo) + ' · boletim ' + x.hora + '</small><span class="chip ' + x.cor + '">' + esc(x.status) + '</span></div>';
+    }).join('');
+
+    var on = ag.gcal.on();
+    $('gcal').innerHTML = '<div class="gcal-topo"><span class="gcal-logo">' + gIcon + '</span><div><h3 style="margin:0 0 4px">Google Agenda</h3><span class="gcal-status' + (on ? ' on' : '') + '">' + (on ? 'Conectado (demonstração)' : 'Não conectado') + '</span></div></div>' +
+      '<p style="color:var(--suave);margin:14px 0">' + (on ? 'Os ' + hoje.length + ' atendimentos de hoje e os novos agendamentos do site aparecem na agenda da equipe, com aviso no celular.' : 'Conecte a agenda da clínica para receber cada novo agendamento do site com aviso no celular da equipe.') + '</p>' +
+      '<button class="btn ' + (on ? 'btn-linha' : 'btn-pet') + ' btn-sm" id="gcal-btn">' + (on ? icon('x') + 'Desconectar' : icon('link') + 'Conectar Google Agenda') + '</button>' +
+      (on ? '<div class="celular"><div class="celular-tela"><div class="celular-hora">' + hAgora + '</div>' + db.get('notificacoes').slice(0, 3).map(function (n, i) {
+        return '<div class="push" style="animation-delay:' + (i * .15) + 's"><img src="img/logo-mark.png" alt=""><span><b>' + esc(n.t) + '</b><small>' + esc(n.d) + '</small></span></div>';
+      }).join('') + '</div></div>' : '');
+
+    var nots = db.get('notificacoes');
+    $('v-not-n').textContent = nots.filter(function (n) { return n.novo; }).length + ' novas';
+    $('v-not').innerHTML = nots.map(function (n) {
+      return '<div class="notif' + (n.novo ? ' novo' : '') + '"><span class="bola ' + (n.ic === 'syringe' ? 'coral' : n.ic === 'message' ? 'pet' : n.ic === 'droplet' ? 'sol' : 'verde') + '" style="display:grid;place-items:center">' + icon(n.ic) + '</span><span><b>' + esc(n.t) + '</b><small>' + esc(n.d) + '</small></span><span class="h">' + esc(n.h) + '</span></div>';
+    }).join('');
+  }
+
+  function mostrar(v) {
+    visao = v;
+    document.querySelectorAll('[data-visao]').forEach(function (b) { b.classList.toggle('on', b.dataset.visao === v); b.setAttribute('aria-selected', b.dataset.visao === v); });
+    $('v-tutor').classList.toggle('oculto', v !== 'tutor'); $('v-clinica').classList.toggle('oculto', v !== 'clinica');
+    $('cab-et').lastChild.textContent = v === 'tutor' ? 'Área do tutor' : 'Painel da clínica';
+    $('cab-tit').textContent = v === 'tutor' ? 'Olá, ' + VL.auth.primeiroNome() + '!' : 'Bom trabalho, equipe!';
+    $('cab-sub').textContent = v === 'tutor' ? 'Seus pets, lembretes e horários num só lugar.' : fmt.longa(HOJE).replace(/^./, function (c) { return c.toUpperCase(); }) + ' · visão do veterinário (dados fictícios)';
+    if (v === 'tutor') tutor(); else { clinica(); agendarSimulacao(); }
+    VL.reveal();
+  }
+
+  var simulado = false;
+  function novoSimulado() {
+    var opcoes = [['Biscoito', 'Mariana Duarte', 'banho', 'jessica'], ['Fred', 'Thiago Rocha', 'consulta', 'bruno'], ['Kiara', 'Bianca Leal', 'v10', 'camila']];
+    var o = opcoes[Math.floor(Math.random() * opcoes.length)], hrs = ag.horarios(HOJE, o[3]).filter(function (h) { return h.livre; });
+    var data = hrs.length ? HOJE : VL.dia(1), hora = hrs.length ? hrs[0].hora : '09:30';
+    var novo = ag.criar({ data: data, hora: hora, servId: o[2], profId: o[3], petNome: o[0], tutor: o[1], petId: null, novo: true });
+    var s = db.servico(o[2]);
+    VL.notify('Novo agendamento pelo site: ' + o[0] + ' · ' + s.nome + ' · ' + (data === HOJE ? 'hoje' : 'amanhã') + ' ' + hora, 'info');
+    if (visao === 'clinica') clinica();
+    return novo;
+  }
+  function agendarSimulacao() { if (simulado) return; simulado = true; setTimeout(function () { if (visao === 'clinica') novoSimulado(); }, 6000); }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.visao) mostrar(b.dataset.visao);
+    else if (b.dataset.feito) {
+      var l = db.get('lembretes'); l.forEach(function (x) { if (x.id === b.dataset.feito) x.feito = !x.feito; }); db.set('lembretes', l); tutor();
+    } else if (b.dataset.ics) {
+      ag.ics(db.get('agendamentos').filter(function (a) { return a.id === b.dataset.ics; })[0]); VL.notify('Arquivo .ics baixado.');
+    } else if (b.dataset.cancel) {
+      var m = VL.modal('<h3>Cancelar este horário?</h3><p style="color:var(--suave)">É só uma demonstração: nada é avisado à clínica.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-em" id="sim-cancel">Sim, cancelar</button><button class="btn btn-linha" id="nao-cancel">Manter</button></div>');
+      m.querySelector('#nao-cancel').onclick = m.fechar;
+      m.querySelector('#sim-cancel').onclick = function () { db.set('agendamentos', db.get('agendamentos').filter(function (a) { return a.id !== b.dataset.cancel; })); m.fechar(); tutor(); VL.notify('Horário cancelado (demonstração).', 'info'); };
+    } else if (b.dataset.lembrar !== undefined) {
+      b.disabled = true; b.innerHTML = icon('check') + 'Enviado'; b.classList.remove('btn-linha');
+      VL.notify('Lembrete simulado: nenhuma mensagem real foi enviada.', 'info');
+    } else if (b.id === 'simular') novoSimulado();
+    else if (b.id === 'gcal-btn') {
+      if (ag.gcal.on()) { ag.gcal.set(false); clinica(); VL.notify('Google Agenda desconectado.', 'info'); return; }
+      var mm = VL.modal('<div style="text-align:center"><span class="gcal-logo" style="margin:0 auto 12px">' + gIcon + '</span><h3>Conectar Google Agenda</h3><p style="color:var(--suave)">Escolha a conta da clínica. Nesta amostra a conexão é simulada: nenhuma conta Google é acessada.</p></div>' +
+        '<button class="pet-linha" id="conta-demo" style="margin-top:8px"><span class="pet-av sem-foto" style="background:var(--verde);color:#fff">' + icon('steth') + '</span><span><b style="font-size:1.1rem">Agenda Vet Life</b><small>agenda@clinica-exemplo.com</small></span>' + icon('right') + '</button>');
+      mm.querySelector('#conta-demo').onclick = function () {
+        this.innerHTML = '<span class="digitando" style="margin:0 auto;padding:14px"><i></i><i></i><i></i></span>';
+        setTimeout(function () { ag.gcal.set(true); mm.fechar(); clinica(); VL.notify('Google Agenda conectado (demonstração).'); }, 1300);
+      };
+    }
+  });
+
+  $('l-data').value = VL.dia(7);
+  $('f-lemb').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var t = $('l-tit').value.trim(), d = $('l-data').value;
+    if (!t || !d) { VL.notify('Escreva o lembrete e escolha a data.', 'erro'); ($('l-tit').value.trim() ? $('l-data') : $('l-tit')).focus(); return; }
+    var l = db.get('lembretes'); l.push({ id: 'l' + Date.now(), titulo: t, data: d, tipo: 'cuidado', feito: false }); db.set('lembretes', l);
+    $('l-tit').value = ''; tutor(); VL.notify('Lembrete adicionado.');
+  });
+
+  mostrar(visao);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+Créditos das fotos (Unsplash, licença Unsplash: uso comercial gratuito, sem atribuição obrigatória)
+
+hero.webp: https://unsplash.com/photos/gWNnnzho1ds
+login.webp: https://unsplash.com/photos/lx_KwA7hlLU
+consulta.webp: https://unsplash.com/photos/e4f87NzUJsU
+vacina.webp: https://unsplash.com/photos/fQeLC7WlNm8
+gato-consulta.webp: https://unsplash.com/photos/BATIVPqWwqw
+banho.webp: https://unsplash.com/photos/ldIghI2FIA0
+tosa.webp: https://unsplash.com/photos/ZVdZw2p08y4
+internacao.webp: https://unsplash.com/photos/PcKhVNNyEio
+equipe.webp: https://unsplash.com/photos/ybZ5hRxaWS4
+pet-thor.webp: https://unsplash.com/photos/2l0CWTpcChI
+pet-mel.webp: https://unsplash.com/photos/eoqnr8ikwFE
+pet-luna.webp: https://unsplash.com/photos/ZCHj_2lJP00
+amigos.webp: https://unsplash.com/photos/ouo1hbizWwo
+tutora.webp: https://unsplash.com/photos/DI6blvti51g
+
+Logo: foto de perfil pública do Instagram @vetlifebelem (logo real da empresa).

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planos de saúde pet · Vet Life Belém/PA</title>
+<meta name="description" content="Compare os planos de saúde pet da Vet Life para cães e gatos: consultas, vacinas, exames e banhos com mensalidade fixa. Valores de exemplo.">
+<meta name="theme-color" content="#0E5E6F">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>if(!localStorage.getItem('vetlife_user')&&!/[?&]demo=1/.test(location.search))location.replace('login.html?volta='+encodeURIComponent((location.pathname.split('/').pop()||'index.html')+location.search));</script>
+</head>
+<body>
+<main>
+  <section class="pg-cab">
+    <div class="wrap">
+      <div>
+        <span class="etiqueta rv"><i data-pata></i>Planos de saúde pet</span>
+        <h1 class="rv d1">Cuidado o ano todo, <span class="realce">sem susto no bolso.</span></h1>
+        <p class="lead rv d2">Consultas, vacinas, exames e banhos com mensalidade fixa. Escolha a espécie, compare e simule a adesão.</p>
+        <p class="rv d3" style="font-size:.88rem;color:var(--suave)"><i data-ic="info"></i> Planos, coberturas e valores de exemplo para esta demonstração.</p>
+      </div>
+      <div class="foto-cab rv d2"><div class="hero-blob"></div><div class="hero-img"><img src="img/login.webp" alt="Tutora abraçando seu cachorro" style="object-position:center 30%"></div></div>
+    </div>
+  </section>
+
+  <section class="secao" style="padding-top:30px">
+    <div class="wrap">
+      <div class="planos-ctrl rv">
+        <div class="segmentado" id="seg-esp"><button type="button" class="on" data-esp="cao"><i data-ic="dog"></i>Para cães</button><button type="button" data-esp="gato"><i data-ic="cat"></i>Para gatos</button></div>
+        <div class="segmentado" id="seg-per"><button type="button" class="on" data-per="mensal">Mensal</button><button type="button" data-per="anual">Anual <span class="chip ok" style="margin-left:4px">-15%</span></button></div>
+      </div>
+      <div class="planos" id="planos"></div>
+    </div>
+  </section>
+
+  <section class="secao fundo-branco">
+    <div class="wrap">
+      <div class="secao-cab centro rv"><span class="etiqueta"><i data-pata></i>Compare</span><h2>O que cada plano cobre</h2></div>
+      <div style="overflow-x:auto" class="rv">
+        <table class="comparar">
+          <thead><tr><th>Cobertura</th><th>Essencial</th><th>Mais Saúde</th><th>Família</th></tr></thead>
+          <tbody>
+            <tr><td>Carteirinha digital e lembretes</td><td class="s">✓</td><td class="s">✓</td><td class="s">✓</td></tr>
+            <tr><td>Vacinas anuais do protocolo</td><td class="s">✓</td><td class="s">✓</td><td class="s">✓</td></tr>
+            <tr><td>Consultas em horário comercial</td><td>2 por ano</td><td>Ilimitadas</td><td>Ilimitadas</td></tr>
+            <tr><td>Exames de sangue de rotina</td><td class="n">—</td><td class="s">✓</td><td class="s">✓</td></tr>
+            <tr><td>Banho mensal</td><td class="n">—</td><td>1 por mês</td><td>2 por mês</td></tr>
+            <tr><td>Desconto na internação</td><td class="n">—</td><td>20%</td><td>30%</td></tr>
+            <tr><td>Check-up sênior</td><td class="n">—</td><td class="n">—</td><td class="s">✓</td></tr>
+            <tr><td>Pets no mesmo plano</td><td>1</td><td>1</td><td>até 3</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="wrap">
+      <div class="secao-cab centro rv"><span class="etiqueta"><i data-pata></i>Dúvidas</span><h2>Perguntas frequentes</h2></div>
+      <div class="acord rv">
+        <div class="acord-item"><button aria-expanded="false">Tem carência?<i data-ic="down"></i></button><div class="acord-corpo"><div><p>Neste exemplo, consultas e vacinas valem a partir do primeiro dia. Banhos e exames começam após 30 dias.</p></div></div></div>
+        <div class="acord-item"><button aria-expanded="false">Posso incluir um pet idoso?<i data-ic="down"></i></button><div class="acord-corpo"><div><p>Sim. O plano Família inclui check-up sênior, indicado para pets com mais de 7 anos.</p></div></div></div>
+        <div class="acord-item"><button aria-expanded="false">Posso cancelar quando quiser?<i data-ic="down"></i></button><div class="acord-corpo"><div><p>No plano mensal, sim, sem multa. No anual, o desconto é proporcional ao tempo usado (regra de exemplo).</p></div></div></div>
+        <div class="acord-item"><button aria-expanded="false">A emergência está coberta?<i data-ic="down"></i></button><div class="acord-corpo"><div><p>Os planos Mais Saúde e Família dão desconto na internação 24h. Consultas de plantão seguem a tabela da clínica.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="js/app.js"></script>
+<script>
+(function () {
+  if (!window.VL || !VL.auth.user()) return;
+  var icon = VL.icon, esc = VL.esc, esp = 'cao', per = 'mensal';
+  var PLANOS = [
+    { id: 'essencial', nome: 'Essencial', ic: 'shield', cor: 'verde', desc: 'Para manter vacinas e check-ups em dia.', preco: { cao: 69.9, gato: 59.9 }, itens: ['Vacinas anuais do protocolo', '2 consultas de rotina por ano', 'Carteirinha digital e lembretes', '10% de desconto no pet shop'] },
+    { id: 'mais', nome: 'Mais Saúde', ic: 'heart', cor: 'sol', desc: 'O cuidado completo para o dia a dia.', destaque: true, preco: { cao: 119.9, gato: 109.9 }, itens: ['Consultas ilimitadas em horário comercial', 'Vacinas anuais do protocolo', 'Exames de sangue de rotina 1x por ano', '1 banho por mês', '20% de desconto na internação'] },
+    { id: 'familia', nome: 'Família', ic: 'users', cor: 'pet', desc: 'Até 3 pets da mesma casa num só plano.', preco: { cao: 189.9, gato: 179.9 }, itens: ['Tudo do Mais Saúde para até 3 pets', 'Check-up sênior incluso', '2 banhos por mês por pet', '30% de desconto na internação'] }
+  ];
+  function valor(p) { var v = p.preco[esp]; return per === 'anual' ? v * 0.85 : v; }
+  function br(v) { return v.toFixed(2).replace('.', ','); }
+  function render() {
+    document.getElementById('planos').innerHTML = PLANOS.map(function (p, i) {
+      var v = valor(p);
+      return '<div class="plano rv d' + (i + 1) + (p.destaque ? ' destaque' : '') + '">' + (p.destaque ? '<span class="fita">Mais escolhido</span>' : '') +
+        '<span class="bola ' + p.cor + '" style="display:grid;place-items:center">' + icon(p.ic) + '</span><h3>' + p.nome + '</h3><p class="desc">' + p.desc + '</p>' +
+        '<div class="preco"><small>R$</small><b>' + br(v) + '</b><small>/mês</small></div>' +
+        (per === 'anual' ? '<p style="margin:-12px 0 16px;font-size:.85rem;font-weight:700;opacity:.8">R$ ' + br(v * 12) + ' cobrados por ano</p>' : '') +
+        '<ul>' + p.itens.map(function (t) { return '<li>' + icon('check') + '<span>' + t + '</span></li>'; }).join('') + '</ul>' +
+        '<button class="btn ' + (p.destaque ? 'btn-sol' : 'btn-pet') + '" data-aderir="' + p.id + '">Quero este plano' + icon('arrow') + '</button></div>';
+    }).join('');
+    VL.reveal();
+  }
+  document.querySelectorAll('[data-esp]').forEach(function (b) { b.addEventListener('click', function () { esp = b.dataset.esp; document.querySelectorAll('[data-esp]').forEach(function (x) { x.classList.toggle('on', x === b); }); render(); }); });
+  document.querySelectorAll('[data-per]').forEach(function (b) { b.addEventListener('click', function () { per = b.dataset.per; document.querySelectorAll('[data-per]').forEach(function (x) { x.classList.toggle('on', x === b); }); render(); }); });
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-aderir]'); if (!b) return;
+    var p = PLANOS.filter(function (x) { return x.id === b.dataset.aderir; })[0];
+    var pets = VL.db.get('pets');
+    var m = VL.modal('<h3>Plano ' + p.nome + '</h3><p style="color:var(--suave)">R$ ' + br(valor(p)) + '/mês · ' + (per === 'anual' ? 'cobrança anual' : 'cobrança mensal') + '. Escolha o pet:</p>' +
+      '<div class="pets-esc" style="margin-bottom:18px">' + (pets.map(function (x, i) { return '<button type="button" class="pet-chip' + (i === 0 ? ' on' : '') + '" data-pp="' + esc(x.nome) + '">' + VL.avatarPet(x) + '<span>' + esc(x.nome) + '</span></button>'; }).join('') || '<p>Cadastre um pet em <a href="meus-pets.html">Meus pets</a> primeiro.</p>') + '</div>' +
+      '<div class="aviso" style="margin-bottom:18px">' + icon('info') + '<span>Adesão simulada: nenhum pagamento é feito e nenhum dado é enviado.</span></div>' +
+      '<button class="btn btn-lg" style="width:100%" id="ok-plano"' + (pets.length ? '' : ' disabled') + '>' + icon('check') + 'Confirmar adesão (simulada)</button>');
+    m.querySelectorAll('[data-pp]').forEach(function (c) { c.onclick = function () { m.querySelectorAll('[data-pp]').forEach(function (x) { x.classList.toggle('on', x === c); }); }; });
+    m.querySelector('#ok-plano').onclick = function () {
+      var escolhido = m.querySelector('[data-pp].on');
+      var d = VL.db.load(); d.plano = { nome: p.nome, pet: escolhido ? escolhido.dataset.pp : '', preco: 'R$ ' + br(valor(p)) + '/mês', desde: VL.dia(0) }; VL.db.save();
+      m.querySelector('.modal-caixa').innerHTML = '<div class="sucesso">' + VL.mascote() + '<h3>Bem-vindo ao ' + p.nome + '!</h3><p style="color:var(--suave)">Adesão simulada para ' + esc(d.plano.pet) + '. O plano já aparece no seu painel.</p><div class="acoes"><a class="btn" href="painel.html">' + icon('home') + 'Ver no painel</a></div></div>';
+      VL.notify('Plano ' + p.nome + ' ativado (demonstração).');
+    };
+  });
+  render();
+})();
+</script>
+</body>
+</html>

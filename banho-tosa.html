@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banho e tosa · Vet Life Belém/PA</title>
+<meta name="description" content="Banho e tosa na Vet Life: preços por porte, pacotes, táxi dog e acompanhamento do banho em tempo real. Valores de exemplo.">
+<meta name="theme-color" content="#0E5E6F">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>if(!localStorage.getItem('vetlife_user')&&!/[?&]demo=1/.test(location.search))location.replace('login.html?volta='+encodeURIComponent((location.pathname.split('/').pop()||'index.html')+location.search));</script>
+</head>
+<body>
+<main>
+  <section class="pg-cab">
+    <div class="wrap">
+      <div>
+        <span class="etiqueta rv"><i data-pata></i>Banho &amp; tosa</span>
+        <h1 class="rv d1">Cheirosinho, macio e <span class="realce">feliz da vida.</span></h1>
+        <p class="lead rv d2">Produtos suaves, secagem com calma e tosa do jeitinho que você pedir. E você acompanha cada etapa pelo celular.</p>
+        <div class="hero-cta rv d3" style="margin:24px 0 0"><a class="btn btn-lg btn-pata" href="agenda.html?tipo=banho"><i data-ic="calendar"></i>Agendar banho<i data-pata></i></a><a class="btn btn-lg btn-linha" href="#precos">Ver preços</a></div>
+      </div>
+      <div class="foto-cab rv d2"><div class="hero-blob"></div><div class="hero-img"><img src="img/banho.webp" alt="Cachorro no banho com toalha azul"></div></div>
+    </div>
+  </section>
+
+  <section class="secao" id="precos" style="padding-top:40px">
+    <div class="wrap">
+      <div class="secao-cab centro rv"><span class="etiqueta"><i data-pata></i>Tabela de preços</span><h2>Qual é o porte do seu pet?</h2><p>Os valores mudam conforme o tamanho. Toque no porte para ver.</p></div>
+      <div class="portes rv" id="portes">
+        <button type="button" class="porte on" data-porte="1"><span class="cao-sil" style="width:34px;height:34px"><i data-ic="dog"></i></span><b>Pequeno</b><small>até 10 kg</small></button>
+        <button type="button" class="porte" data-porte="1.35"><span class="cao-sil" style="width:46px;height:46px"><i data-ic="dog"></i></span><b>Médio</b><small>10 a 25 kg</small></button>
+        <button type="button" class="porte" data-porte="1.75"><span class="cao-sil" style="width:58px;height:58px"><i data-ic="dog"></i></span><b>Grande</b><small>acima de 25 kg</small></button>
+      </div>
+      <div class="tabela-banho" id="tabela"></div>
+      <label class="extra-toggle rv" style="margin-top:20px"><input type="checkbox" id="taxi"><span class="sw"></span><span class="bola sol" style="width:46px;height:46px;border-radius:16px;display:grid;place-items:center;flex:none"><i data-ic="truck"></i></span><span style="flex:1"><b>Táxi dog</b><br><small style="color:var(--suave);font-weight:600">Buscamos e levamos seu pet em casa · + R$ 25 por trajeto</small></span></label>
+      <p style="text-align:center;font-size:.85rem;color:var(--suave);margin-top:18px">Valores de exemplo para esta demonstração.</p>
+    </div>
+  </section>
+
+  <section class="secao fundo-branco">
+    <div class="wrap split">
+      <div class="foto-arred rv" style="aspect-ratio:1.3"><img src="img/tosa.webp" alt="Lulu da pomerânia sendo escovado com toalha rosa" loading="lazy"></div>
+      <div class="rv d1">
+        <span class="etiqueta"><i data-pata></i>Nosso jeito</span>
+        <h2>Banho sem estresse, <span class="realce">do começo ao fim.</span></h2>
+        <ul class="lista-check">
+          <li><i data-ic="check"></i><span>Shampoo hipoalergênico e perfume suave</span></li>
+          <li><i data-ic="check"></i><span>Secagem em temperatura morna, sem pressa</span></li>
+          <li><i data-ic="check"></i><span>Corte de unhas e limpeza de ouvidos inclusos</span></li>
+          <li><i data-ic="check"></i><span>Ficou alguma coisa estranha na pele? A gente avisa o veterinário</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="wrap">
+      <div class="rastreio rv">
+        <div>
+          <span class="etiqueta" style="background:rgba(255,255,255,.12);color:#fff"><i data-pata></i>Ao vivo</span>
+          <h2>Acompanhe o banho em tempo real.</h2>
+          <p style="opacity:.9">Você recebe cada etapa no celular e sabe a hora certinha de buscar. Teste a simulação:</p>
+          <button class="btn btn-sol" id="simular"><i data-ic="sparkles"></i>Simular banho do Thor</button>
+        </div>
+        <div class="etapas" id="etapas"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" style="padding-top:20px">
+    <div class="wrap">
+      <div class="secao-cab centro rv"><span class="etiqueta"><i data-pata></i>Pacotes</span><h2>Banho todo mês sai mais em conta.</h2></div>
+      <div class="pacotes">
+        <div class="pacote rv"><span class="desc-badge">-10%</span><span class="bola verde" style="width:52px;height:52px;border-radius:18px;display:grid;place-items:center"><i data-ic="droplet"></i></span><h3 style="margin:14px 0 0">4 banhos</h3><b class="v" data-base="65" data-n="4" data-d=".9"></b><p style="color:var(--suave);margin:0">Um por semana, para quem não sai da lama.</p></div>
+        <div class="pacote rv d1"><span class="desc-badge">-15%</span><span class="bola sol" style="width:52px;height:52px;border-radius:18px;display:grid;place-items:center"><i data-ic="sparkles"></i></span><h3 style="margin:14px 0 0">8 banhos</h3><b class="v" data-base="65" data-n="8" data-d=".85"></b><p style="color:var(--suave);margin:0">Dois meses de pelo cheiroso, com prioridade na agenda.</p></div>
+        <div class="pacote rv d2"><span class="desc-badge">-12%</span><span class="bola pet" style="width:52px;height:52px;border-radius:18px;display:grid;place-items:center"><i data-ic="scissors"></i></span><h3 style="margin:14px 0 0">Tosa + hidratação</h3><b class="v" data-base="250" data-n="1" data-d=".88"></b><p style="color:var(--suave);margin:0">Tosa completa com hidratação profunda da pelagem.</p></div>
+      </div>
+      <p style="text-align:center;margin-top:40px" class="rv"><a class="btn btn-lg" href="agenda.html?tipo=banho"><i data-ic="calendar"></i>Agendar banho ou tosa</a></p>
+    </div>
+  </section>
+</main>
+
+<script src="js/app.js"></script>
+<script>
+(function () {
+  if (!window.VL || !VL.auth.user()) return;
+  var icon = VL.icon, esc = VL.esc, mult = 1;
+  var ICS = { banho: 'droplet', 'banho-tosa': 'scissors', tosa: 'scissors', hidrata: 'sparkles' }, CORES = { banho: 'pet', 'banho-tosa': 'verde', tosa: 'sol', hidrata: 'coral' };
+  function br(v) { return 'R$ ' + v.toFixed(2).replace('.', ','); }
+  function render(pulsa) {
+    var taxi = document.getElementById('taxi').checked ? 50 : 0;
+    document.getElementById('tabela').innerHTML = VL.db.get('servicos').filter(function (s) { return s.tipo === 'banho'; }).map(function (s) {
+      return '<div class="item-banho"><span class="bola ' + CORES[s.id] + '" style="display:grid;place-items:center">' + icon(ICS[s.id]) + '</span><div><b>' + esc(s.nome) + '</b><small>' + esc(s.desc) + ' · ' + s.dur + ' min' + (s.esp === 'cao' ? ' · só cães' : '') + '</small></div>' +
+        '<span class="preco' + (pulsa ? ' pulsa' : '') + '">' + br(Math.round(s.preco * mult) + taxi) + '</span></div>';
+    }).join('');
+    document.querySelectorAll('.pacote .v').forEach(function (el) {
+      var total = Math.round(+el.dataset.base * mult) * +el.dataset.n * +el.dataset.d;
+      el.innerHTML = br(total) + ' <small style="font-size:.9rem;color:var(--suave);font-family:var(--t-txt);font-weight:700">porte ' + (mult === 1 ? 'P' : mult < 1.5 ? 'M' : 'G') + '</small>';
+    });
+  }
+  document.querySelectorAll('[data-porte]').forEach(function (b) {
+    b.addEventListener('click', function () { mult = +b.dataset.porte; document.querySelectorAll('[data-porte]').forEach(function (x) { x.classList.toggle('on', x === b); }); render(true); });
+  });
+  document.getElementById('taxi').addEventListener('change', function () { render(true); if (this.checked) VL.notify('Táxi dog incluído: ida e volta (valor de exemplo).', 'info'); });
+
+  var ETAPAS = [['clipboard', 'Recebido', 'check-in e avaliação da pele'], ['droplet', 'No banho', 'shampoo hipoalergênico'], ['sun', 'Secagem', 'ar morno, sem pressa'], ['scissors', 'Tosa e acabamento', 'unhas, ouvidos e perfume'], ['heart', 'Pronto para buscar!', 'cheirosinho e feliz']];
+  var atual = -1, timer = null;
+  function renderEtapas() {
+    document.getElementById('etapas').innerHTML = ETAPAS.map(function (e, i) {
+      return '<div class="etapa' + (i < atual ? ' feita' : i === atual ? ' atual' : '') + '"><span class="bola" style="display:grid;place-items:center">' + icon(i < atual ? 'check' : e[0]) + '</span><b>' + e[1] + '</b><small>' + (i < atual ? 'concluído' : i === atual ? e[2] : 'aguardando') + '</small></div>';
+    }).join('');
+  }
+  document.getElementById('simular').addEventListener('click', function () {
+    clearInterval(timer); atual = 0; renderEtapas(); var btn = this; btn.disabled = true;
+    timer = setInterval(function () {
+      atual++; renderEtapas();
+      if (atual >= ETAPAS.length - 1) { clearInterval(timer); btn.disabled = false; btn.lastChild.textContent = 'Simular de novo'; VL.notify('Thor está pronto para buscar! (simulação)'); }
+    }, 1500);
+  });
+  renderEtapas(); render(false);
+})();
+</script>
+</body>
+</html>

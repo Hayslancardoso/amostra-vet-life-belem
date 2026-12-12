@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar · Vet Life Centro Veterinário · Belém/PA</title>
+<meta name="description" content="Entre na área do tutor da Vet Life: agende consultas, vacinas e banho, e acompanhe a carteirinha de vacinação do seu pet.">
+<meta name="theme-color" content="#0E5E6F">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="login">
+  <div class="login-foto">
+    <img src="img/login.webp" alt="Tutora abraçando seu golden retriever">
+    <div class="flutuante f1"><span class="bola sol"><i data-ic="star"></i></span><span>4,8 no Google<small>288 avaliações</small></span></div>
+    <div class="flutuante f2"><span class="bola verde"><i data-ic="syringe"></i></span><span>Vacina do Thor<small>lembrete em 25 dias</small></span></div>
+    <div class="login-frase">
+      <h2>Aqui seu pet é família.</h2>
+      <p>Consultas, vacinas, banho e a carteirinha do seu pet num só lugar.</p>
+    </div>
+  </div>
+
+  <div class="login-form-lado">
+    <div class="login-caixa">
+      <div class="login-logo"><img src="img/logo.png" alt="Vet Life Centro Veterinário"></div>
+      <h1>Que bom te ver!</h1>
+      <p>Entre para agendar, ver as vacinas e acompanhar seus pets.</p>
+
+      <div class="segmentado" role="tablist" aria-label="Tipo de acesso">
+        <button type="button" class="on" data-perfil="tutor" role="tab" aria-selected="true"><i data-ic="paw"></i>Sou tutor</button>
+        <button type="button" data-perfil="equipe" role="tab" aria-selected="false"><i data-ic="steth"></i>Sou da equipe</button>
+      </div>
+
+      <form id="form-login" novalidate>
+        <div class="campo" data-campo="nome">
+          <label for="nome">Seu nome</label>
+          <div class="campo-in"><i data-ic="user"></i><input id="nome" name="nome" autocomplete="name" placeholder="Como podemos te chamar?"></div>
+          <span class="msg"><i data-ic="alert"></i><span></span></span>
+        </div>
+        <div class="campo" data-campo="email">
+          <label for="email">E-mail</label>
+          <div class="campo-in"><i data-ic="mail"></i><input id="email" name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com"></div>
+          <span class="msg"><i data-ic="alert"></i><span></span></span>
+        </div>
+        <div class="campo" data-campo="senha">
+          <label for="senha">Senha</label>
+          <div class="campo-in"><i data-ic="lock"></i><input id="senha" name="senha" type="password" autocomplete="current-password" placeholder="Mínimo de 6 caracteres">
+            <button type="button" class="ver-senha" aria-label="Mostrar senha"><i data-ic="eye"></i></button></div>
+          <div class="forca" aria-hidden="true"><i></i></div>
+          <span class="msg"><i data-ic="alert"></i><span></span></span>
+        </div>
+        <button class="btn btn-lg btn-pata" type="submit" style="width:100%"><span id="txt-entrar">Entrar na área do tutor</span><i data-ic="arrow"></i><i data-pata></i></button>
+      </form>
+
+      <div class="login-nota"><i data-ic="shield"></i><span>Site demonstrativo: seus dados ficam só neste navegador e nada é enviado a servidor algum. A senha não é guardada.</span></div>
+    </div>
+    <i data-mascote class="login-mascote"></i>
+  </div>
+</main>
+
+<script src="js/app.js"></script>
+<script>
+(function () {
+  var perfil = 'tutor', form = document.getElementById('form-login');
+  document.querySelectorAll('[data-perfil]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      perfil = b.dataset.perfil;
+      document.querySelectorAll('[data-perfil]').forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
+      document.getElementById('txt-entrar').textContent = perfil === 'equipe' ? 'Entrar no painel da clínica' : 'Entrar na área do tutor';
+    });
+  });
+  var senha = document.getElementById('senha');
+  document.querySelector('.ver-senha').addEventListener('click', function () {
+    var mostrar = senha.type === 'password'; senha.type = mostrar ? 'text' : 'password';
+    this.setAttribute('aria-label', mostrar ? 'Ocultar senha' : 'Mostrar senha');
+  });
+  var barra = document.querySelector('.forca i');
+  senha.addEventListener('input', function () {
+    var v = senha.value, f = 0;
+    if (v.length >= 6) f++; if (v.length >= 10) f++; if (/[0-9]/.test(v) && /[a-zA-Z]/.test(v)) f++; if (/[^a-zA-Z0-9]/.test(v)) f++;
+    barra.style.width = (v ? Math.max(15, f * 25) : 0) + '%';
+    barra.style.background = f <= 1 ? '#E5533C' : f === 2 ? '#FFC93C' : '#2FA36B';
+  });
+  function marca(nome, msg) {
+    var c = form.querySelector('[data-campo="' + nome + '"]');
+    c.classList.toggle('erro', !!msg); c.classList.toggle('certo', !msg);
+    c.querySelector('.msg span').textContent = msg || '';
+    return !msg;
+  }
+  function validar(nome) {
+    var v = form[nome].value.trim();
+    if (nome === 'nome') return marca(nome, !v ? 'Conta pra gente o seu nome.' : v.length < 3 ? 'O nome precisa ter pelo menos 3 letras.' : '');
+    if (nome === 'email') return marca(nome, !v ? 'Informe seu e-mail.' : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? 'Esse e-mail parece incompleto.' : '');
+    return marca(nome, !form.senha.value ? 'Crie uma senha.' : form.senha.value.length < 6 ? 'Use pelo menos 6 caracteres.' : '');
+  }
+  ['nome', 'email', 'senha'].forEach(function (n) {
+    form[n].addEventListener('blur', function () { if (form[n].value) validar(n); });
+    form[n].addEventListener('input', function () { if (form.querySelector('[data-campo="' + n + '"]').classList.contains('erro')) validar(n); });
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ok = ['nome', 'email', 'senha'].map(validar).every(Boolean);
+    if (!ok) { var p = form.querySelector('.erro input'); if (p) p.focus(); VL.notify('Confira os campos destacados.', 'erro'); return; }
+    VL.auth.login(form.nome.value, form.email.value, perfil);
+    var volta = VL.qs.get('volta');
+    if (!volta || /^(https?:)?\/\//i.test(volta) || volta.indexOf('login.html') === 0) volta = perfil === 'equipe' ? 'painel.html' : 'index.html';
+    VL.notify('Bem-vindo, ' + VL.auth.primeiroNome() + '!');
+    setTimeout(function () { location.href = volta; }, 450);
+  });
+})();
+</script>
+</body>
+</html>

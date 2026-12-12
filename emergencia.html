@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emergência pet: primeiros socorros · Vet Life Belém/PA</title>
+<meta name="description" content="Seu pet passou mal? Veja o passo a passo de primeiros socorros enquanto vem para a Vet Life. Internação 24h em Belém/PA.">
+<meta name="theme-color" content="#E5533C">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>if(!localStorage.getItem('vetlife_user')&&!/[?&]demo=1/.test(location.search))location.replace('login.html?volta='+encodeURIComponent((location.pathname.split('/').pop()||'index.html')+location.search));</script>
+</head>
+<body>
+<main>
+  <section class="em-hero">
+    <i data-pata></i>
+    <div class="wrap">
+      <div>
+        <span class="etiqueta" style="background:rgba(255,255,255,.18);color:#fff"><i data-ic="siren"></i>Emergência</span>
+        <h1>Seu pet passou mal? Respira. A gente te guia.</h1>
+        <p class="lead">Siga os primeiros cuidados abaixo e venha para a clínica. A internação da Vet Life funciona 24 horas.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px">
+          <button class="btn btn-acionar" id="acionar"><i data-ic="siren"></i>Avisar o plantão (simulado)</button>
+          <a class="btn btn-lg" style="--bg:rgba(255,255,255,.16)" href="#passos"><i data-ic="down"></i>Ver o passo a passo</a>
+        </div>
+      </div>
+      <div class="em-cartao">
+        <h3><i data-ic="alert"></i>Ele está com algum destes sinais?</h3>
+        <div class="sinais" id="sinais">
+          <label class="sinal"><input type="checkbox" data-grave="1">Dificuldade para respirar ou gengiva roxa</label>
+          <label class="sinal"><input type="checkbox" data-grave="1">Sangramento que não para</label>
+          <label class="sinal"><input type="checkbox" data-grave="1">Convulsão ou desmaio</label>
+          <label class="sinal"><input type="checkbox" data-grave="1">Comeu veneno, remédio ou planta tóxica</label>
+          <label class="sinal"><input type="checkbox" data-grave="1">Barriga inchada e dura, com ânsia sem vomitar</label>
+          <label class="sinal"><input type="checkbox">Vômito ou diarreia há mais de um dia</label>
+          <label class="sinal"><input type="checkbox">Não quer comer nem beber</label>
+        </div>
+        <div class="triagem" id="triagem"><i data-ic="info"></i><span>Marque o que você está vendo.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="passos" style="padding-top:90px">
+    <div class="wrap">
+      <div class="secao-cab rv"><span class="etiqueta" style="background:var(--coral-c);color:var(--coral-e)"><i data-pata></i>Primeiros cuidados</span><h2>O que fazer agora, passo a passo</h2><p>Orientações gerais de exemplo para ganhar tempo até o atendimento.</p></div>
+      <div class="passos-em">
+        <div class="passo-em rv"><i data-ic="heart"></i><h3>Mantenha a calma</h3><p>Fale baixo e com carinho. Seu pet sente o seu nervosismo. Afaste-o de escadas, rua ou outros animais.</p></div>
+        <div class="passo-em rv d1"><i data-ic="shield"></i><h3>Proteja-se também</h3><p>Com dor, até o pet mais dócil pode morder. Envolva-o numa toalha e evite o rosto perto da boca dele.</p></div>
+        <div class="passo-em rv d2"><i data-ic="eye"></i><h3>Observe e anote</h3><p>Respiração, cor da gengiva, o que ele comeu e quando começou. Isso ajuda muito o veterinário.</p></div>
+        <div class="passo-em rv"><i data-ic="pill"></i><h3>Não dê remédio de gente</h3><p>Dipirona, paracetamol e anti-inflamatórios podem intoxicar. Não force comida, água ou vômito.</p></div>
+        <div class="passo-em rv d1"><i data-ic="truck"></i><h3>Transporte com cuidado</h3><p>Use a caixa de transporte ou uma toalha firme como maca. Mantenha o corpo reto e apoiado.</p></div>
+        <div class="passo-em rv d2"><i data-ic="pin"></i><h3>Venha para a clínica</h3><p>Leve a embalagem do que ele comeu, se for o caso. A internação funciona 24h.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao fundo-branco">
+    <div class="wrap">
+      <div class="secao-cab centro rv"><span class="etiqueta" style="background:var(--coral-c);color:var(--coral-e)"><i data-pata></i>Situações comuns</span><h2>Toque na situação</h2></div>
+      <div class="acord rv">
+        <div class="acord-item aberto"><button aria-expanded="true">Calor demais (hipertermia)<i data-ic="down"></i></button><div class="acord-corpo"><div><ul><li>Leve para a sombra ou um lugar ventilado.</li><li>Molhe patas, barriga e axilas com água fresca, nunca gelada.</li><li>Ofereça água, sem forçar.</li><li>Raças de focinho curto (pug, buldogue, persa) sofrem mais: venha logo.</li></ul></div></div></div>
+        <div class="acord-item"><button aria-expanded="false">Engasgo<i data-ic="down"></i></button><div class="acord-corpo"><div><ul><li>Se for seguro, abra a boca e veja se o objeto está visível.</li><li>Só retire se conseguir pegar com facilidade; não empurre para dentro.</li><li>Se ele não consegue respirar, venha imediatamente.</li></ul></div></div></div>
+        <div class="acord-item"><button aria-expanded="false">Envenenamento ou intoxicação<i data-ic="down"></i></button><div class="acord-corpo"><div><ul><li>Não provoque vômito sem orientação veterinária.</li><li>Guarde a embalagem, a planta ou o resto do que ele comeu.</li><li>Chocolate, uva, cebola, xilitol e remédios humanos são perigosos.</li></ul></div></div></div>
+        <div class="acord-item"><button aria-expanded="false">Ferimento com sangramento<i data-ic="down"></i></button><div class="acord-corpo"><div><ul><li>Pressione firme com pano limpo ou gaze por alguns minutos.</li><li>Se o pano encharcar, coloque outro por cima sem tirar o primeiro.</li><li>Não use pó de café, açúcar ou outros produtos caseiros.</li></ul></div></div></div>
+        <div class="acord-item"><button aria-expanded="false">Convulsão<i data-ic="down"></i></button><div class="acord-corpo"><div><ul><li>Afaste móveis e objetos para ele não se machucar.</li><li>Não coloque a mão na boca dele: o pet não engole a língua.</li><li>Marque quanto tempo durou e venha para a clínica.</li></ul></div></div></div>
+        <div class="acord-item"><button aria-expanded="false">Atropelamento ou queda<i data-ic="down"></i></button><div class="acord-corpo"><div><ul><li>Mesmo que pareça bem, pode haver lesão interna.</li><li>Mova o mínimo possível, usando uma tábua ou toalha esticada como maca.</li><li>Mantenha-o aquecido e venha direto para cá.</li></ul></div></div></div>
+      </div>
+      <div class="aviso rv" style="max-width:860px;margin:30px auto 0"><i data-ic="alert"></i><span>Conteúdo informativo de exemplo, criado para esta demonstração. Não substitui a avaliação de um médico-veterinário. Em caso de dúvida, procure atendimento imediatamente.</span></div>
+    </div>
+  </section>
+</main>
+
+<script src="js/app.js"></script>
+<script>
+(function () {
+  if (!window.VL || !VL.auth.user()) return;
+  var icon = VL.icon;
+  var tri = document.getElementById('triagem');
+  document.getElementById('sinais').addEventListener('change', function () {
+    var graves = this.querySelectorAll('[data-grave]:checked').length, leves = this.querySelectorAll('input:not([data-grave]):checked').length;
+    tri.classList.toggle('urg', graves > 0);
+    tri.innerHTML = graves ? icon('siren') + '<span>Sinal de alerta: venha para a clínica agora. A internação funciona 24h.</span>'
+      : leves ? icon('calendar') + '<span>Sem sinais graves marcados. Observe e marque uma consulta para hoje ou amanhã.</span> <a class="btn btn-sm" href="agenda.html?tipo=consulta" style="margin-left:auto">Agendar</a>'
+      : icon('info') + '<span>Marque o que você está vendo.</span>';
+  });
+  document.getElementById('acionar').addEventListener('click', function () {
+    var m = VL.modal('<div class="acionando"><div class="radar">' + icon('siren') + '</div><h3>Avisando o plantão…</h3><ul class="prog">' +
+      '<li>' + icon('check') + 'Localizando a equipe de plantão</li><li>' + icon('check') + 'Enviando os sinais que você marcou</li><li>' + icon('check') + 'Preparando a sala de atendimento</li></ul>' +
+      '<p class="fim" style="display:none;color:var(--suave)">Equipe avisada (simulação). Na versão real, o plantão receberia o alerta e você veria a rota até a clínica. Nenhuma mensagem foi enviada.</p>' +
+      '<a class="btn fim" style="display:none" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Vet+Life+Centro+Veterin%C3%A1rio+Bel%C3%A9m">' + icon('pin') + 'Ver a clínica no Google Maps</a></div>');
+    var lis = m.querySelectorAll('.prog li');
+    lis.forEach(function (li, i) { setTimeout(function () { li.classList.add('ok'); }, 700 + i * 800); });
+    setTimeout(function () {
+      m.querySelector('.radar').classList.add('ok'); m.querySelector('.radar').innerHTML = icon('check');
+      m.querySelector('h3').textContent = 'Plantão avisado!';
+      m.querySelectorAll('.fim').forEach(function (x) { x.style.display = ''; });
+      VL.notify('Simulação concluída: nada foi enviado.', 'info');
+    }, 700 + lis.length * 800);
+  });
+})();
+</script>
+</body>
+</html>

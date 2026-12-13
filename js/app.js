@@ -535,12 +535,7 @@
   window.VL = { auth: auth, db: db, agenda: agenda, vac: vac, notify: notify, modal: modal, icon: icon, pata: pata, mascote: mascote, avatarPet: avatarPet, carteira: carteira, fmt: fmt, esc: esc, dia: dia, ymd: ymd, diffDias: diffDias, parse: parse, hydrate: hydrate, reveal: reveal, lerFoto: lerFoto, chat: chatSimulado, page: page, qs: qs, MESES: MESES, pad: pad };
   if (!ok) return;
   document.documentElement.classList.add('js');
-  // A página inicial já tem sua própria navegação e rodapé comerciais.
-  // Evita duplicá-los; as demais páginas continuam usando o shell do app.
-  if (page !== 'login.html') {
-    if (page !== 'index.html') { header(); footer(); }
-    botoesFixos();
-  }
+  if (page !== 'login.html') { header(); footer(); botoesFixos(); }
   hydrate(); acordeoes();
   document.querySelectorAll('[data-chat]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); chatSimulado(); }); });
   requestAnimationFrame(function () { reveal(); counters(); });

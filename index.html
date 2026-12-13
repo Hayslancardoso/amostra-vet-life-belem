@@ -1,199 +1,44 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vet Life Centro Veterinário · Belém/PA · Aqui seu pet é família</title>
-<meta name="description" content="Vet Life Centro Veterinário em Belém/PA: consultas, cirurgias, internação 24h, vacinas, banho e tosa e pet shop. Agende online e acompanhe a carteirinha de vacinação do seu pet.">
-<meta name="theme-color" content="#0E5E6F">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vet Life | Cuidado veterinário em Belém</title>
+<meta name="description" content="Cuidado veterinário para cães e gatos em Belém. Conheça consultas, vacinas, serviços e formas de falar com a equipe Vet Life.">
+<meta name="theme-color" content="#123d3e">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<script>if(!localStorage.getItem('vetlife_user')&&!/[?&]demo=1/.test(location.search))location.replace('login.html?volta='+encodeURIComponent((location.pathname.split('/').pop()||'index.html')+location.search));</script>
+<style>
+:root{--vl-ink:#143c3d;--vl-mint:#e6f0e9;--vl-paper:#f8f7f2;--vl-lime:#d6ec9a;--vl-coral:#e69073;--vl-muted:#637371}
+body{background:var(--vl-paper);color:var(--vl-ink);font-family:'DM Sans',sans-serif}.vl-home{overflow:hidden}.vl-wrap{width:min(1160px,calc(100% - 48px));margin:auto}.vl-home h1,.vl-home h2,.vl-home h3{margin:0}.vl-serif{font-family:Fraunces,serif;font-weight:500;letter-spacing:-.045em}.vl-topnote{background:var(--vl-ink);color:#eff5e9;text-align:center;padding:10px 15px;font-size:11px;letter-spacing:.04em}.vl-hero{padding:50px 0 78px;background:var(--vl-mint)}.vl-hero-grid{display:grid;grid-template-columns:1fr .92fr;align-items:center;gap:clamp(32px,6vw,84px)}.vl-kicker{display:inline-flex;align-items:center;gap:9px;text-transform:uppercase;letter-spacing:.15em;font-size:11px;font-weight:700;color:#557b67}.vl-kicker:before{content:'';width:22px;height:1px;background:currentColor}.vl-hero h1{font-size:clamp(52px,7.3vw,90px);line-height:.96;max-width:9ch;margin:20px 0}.vl-hero h1 em{font-style:italic;color:#d07d61}.vl-lead{max-width:490px;font-size:16px;line-height:1.8;color:#526866}.vl-actions{display:flex;gap:10px;flex-wrap:wrap;margin:25px 0}.vl-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 20px;border:1px solid var(--vl-ink);background:var(--vl-ink);border-radius:999px;color:white;text-decoration:none;font-size:12px;font-weight:700;transition:transform .2s,box-shadow .2s}.vl-btn:hover{transform:translateY(-2px);box-shadow:0 10px 25px #143c3d26}.vl-btn-alt{background:transparent;color:var(--vl-ink)}.vl-btn-alert{background:#d7795f;border-color:#d7795f}.vl-proof{display:flex;align-items:center;gap:18px;margin-top:30px;flex-wrap:wrap}.vl-proof-item{display:flex;align-items:center;gap:10px}.vl-proof b{display:block;font:500 24px Fraunces,serif}.vl-proof small{display:block;font-size:10px;color:var(--vl-muted)}.vl-stars{color:#c18b27;font-size:13px;letter-spacing:1px}.vl-portrait{position:relative;justify-self:end;width:min(100%,510px)}.vl-photo{height:570px;border-radius:44% 44% 24px 24px / 38% 38% 24px 24px;overflow:hidden;background:#d2c47e}.vl-photo img{width:100%;height:100%;object-fit:cover;display:block;mix-blend-mode:normal}.vl-photo-tag{position:absolute;left:-26px;bottom:35px;background:#fff;border-radius:17px;padding:15px 18px;box-shadow:0 16px 40px #143c3d1a;font-size:11px;color:var(--vl-muted)}.vl-photo-tag strong{display:block;font:500 19px Fraunces,serif;color:var(--vl-ink)}.vl-sticker{position:absolute;right:-15px;top:30px;width:106px;height:106px;border-radius:50%;display:grid;place-items:center;text-align:center;background:var(--vl-lime);font-size:10px;line-height:1.3;text-transform:uppercase;letter-spacing:.1em;transform:rotate(10deg)}.vl-ribbon{background:var(--vl-lime);padding:18px 0}.vl-ribbon-in{display:flex;justify-content:space-between;gap:18px;overflow:auto;white-space:nowrap;font-size:12px;font-weight:700;color:#425c42}.vl-section{padding:88px 0}.vl-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:30px}.vl-heading h2{font-size:clamp(38px,4.8vw,60px);line-height:1.02;max-width:12ch;margin-top:14px}.vl-heading p{max-width:420px;color:var(--vl-muted);font-size:14px;line-height:1.75;margin:0}.vl-services{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.vl-service{position:relative;min-height:260px;border:1px solid #e2e6dd;border-radius:21px;background:#fff;padding:24px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:var(--vl-ink);transition:transform .25s,box-shadow .25s}.vl-service:hover{transform:translateY(-4px);box-shadow:0 18px 42px #143c3d12}.vl-service:nth-child(2){background:#f0eadf}.vl-service:nth-child(3){background:#e8eee8}.vl-service:nth-child(4){background:var(--vl-ink);color:#fff}.vl-service small{font-size:10px;color:#6c8874;letter-spacing:.12em;text-transform:uppercase;font-weight:700}.vl-service h3{font:500 27px/1.05 Fraunces,serif;margin:28px 0 10px}.vl-service p{font-size:12px;line-height:1.65;color:var(--vl-muted);margin:0}.vl-service:nth-child(4) p{color:#d5e2da}.vl-service .vl-more{font-size:11px;font-weight:700;text-decoration:underline;text-underline-offset:4px;margin-top:20px}.vl-split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,7vw,90px);align-items:center;background:#e9eee6;border-radius:28px;padding:clamp(26px,5vw,55px)}.vl-split h2{font-size:clamp(39px,5vw,60px);line-height:1.02;max-width:10ch;margin:14px 0}.vl-split p{color:var(--vl-muted);font-size:14px;line-height:1.8}.vl-checks{list-style:none;margin:24px 0;padding:0;display:grid;gap:13px}.vl-checks li{display:flex;gap:11px;align-items:flex-start;font-size:12px;line-height:1.6}.vl-checks li:before{content:'✓';display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:#d6ec9a;font-weight:700}.vl-vacc-card{background:#fff;border:1px solid #e1e6dc;border-radius:20px;padding:25px;box-shadow:0 20px 50px #143c3d12}.vl-vacc-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.vl-vacc-head span{font-size:11px;font-weight:700;color:#65806c}.vl-vacc-pet{display:flex;align-items:center;gap:15px;margin:22px 0}.vl-vacc-pet img{width:75px;height:75px;object-fit:cover;border-radius:50%}.vl-vacc-pet strong{display:block;font:500 25px Fraunces,serif}.vl-vacc-pet small{color:var(--vl-muted);font-size:11px}.vl-vacc-row{display:flex;justify-content:space-between;padding:13px 0;border-top:1px solid #e9ece5;font-size:11px}.vl-vacc-row b{color:#617b61}.vl-google{background:var(--vl-ink);color:#fff}.vl-google .vl-heading h2{max-width:13ch}.vl-google .vl-heading p{color:#d8e4dc}.vl-review-layout{display:grid;grid-template-columns:.55fr 1fr;gap:28px;align-items:stretch}.vl-google-card{border-radius:22px;background:#fff;color:var(--vl-ink);padding:28px;display:flex;flex-direction:column;justify-content:space-between}.vl-google-card strong{font:500 58px Fraunces,serif}.vl-google-card .vl-stars{font-size:20px}.vl-google-card a{font-size:11px;color:var(--vl-ink);font-weight:700;text-underline-offset:4px}.vl-review-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.vl-review{border:1px solid #ffffff25;border-radius:19px;padding:23px;background:#1a4849}.vl-review q{font:500 19px/1.4 Fraunces,serif}.vl-review small{display:block;margin-top:19px;color:#d5e0d9;font-size:10px}.vl-demo-note{color:#cbd9d2;font-size:10px;line-height:1.6;margin:15px 0 0}.vl-social{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}.vl-social-photo{height:380px;overflow:hidden;border-radius:25px}.vl-social-photo img{width:100%;height:100%;object-fit:cover}.vl-social h2{font-size:clamp(40px,5vw,62px);line-height:1;max-width:10ch;margin:15px 0}.vl-social p{max-width:440px;color:var(--vl-muted);line-height:1.75;font-size:14px}.vl-social a{color:var(--vl-ink);font-weight:700;text-underline-offset:4px}.vl-faq{display:grid;grid-template-columns:.8fr 1fr;gap:60px}.vl-faq h2{font-size:clamp(38px,4.5vw,56px);line-height:1.03;max-width:10ch;margin:14px 0}.vl-faq p{color:var(--vl-muted);line-height:1.7;font-size:13px}.vl-faq details{border-top:1px solid #d8dfd7;padding:18px 0}.vl-faq details:last-child{border-bottom:1px solid #d8dfd7}.vl-faq summary{cursor:pointer;list-style:none;font-size:13px;font-weight:700;display:flex;justify-content:space-between;gap:12px}.vl-faq summary:after{content:'+';color:#b9775f;font-size:18px}.vl-faq details[open] summary:after{content:'−'}.vl-faq details p{margin:12px 25px 0 0}.vl-emergency{background:#e6a07d;border-radius:27px;padding:clamp(27px,5vw,50px);display:flex;justify-content:space-between;align-items:center;gap:28px}.vl-emergency h2{font-size:clamp(36px,4.7vw,58px);line-height:1.02;max-width:11ch}.vl-emergency p{font-size:13px;line-height:1.7;max-width:420px;color:#3d4a43}.vl-cta{background:var(--vl-ink);color:white;border-radius:28px;padding:clamp(28px,5vw,55px);display:grid;grid-template-columns:1fr auto;align-items:center;gap:25px}.vl-cta h2{font-size:clamp(38px,4.5vw,58px);line-height:1.02;max-width:12ch;margin:15px 0}.vl-cta p{color:#d0ded5;line-height:1.7;font-size:13px;max-width:510px}.vl-cta .vl-kicker{color:var(--vl-lime)}.vl-home .rodape{margin-top:50px}
+@media(max-width:900px){.vl-hero-grid,.vl-split,.vl-social,.vl-faq{grid-template-columns:1fr}.vl-portrait{justify-self:center;max-width:560px}.vl-photo{height:min(115vw,570px)}.vl-services{grid-template-columns:1fr 1fr}.vl-heading{align-items:flex-start;flex-direction:column}.vl-review-layout{grid-template-columns:1fr}.vl-google-card{min-height:190px}.vl-cta{grid-template-columns:1fr}.vl-social-photo{order:-1}}
+@media(max-width:560px){.vl-wrap{width:min(100% - 32px,1160px)}.vl-hero{padding:35px 0 54px}.vl-hero-grid{gap:28px}.vl-hero h1{font-size:clamp(48px,14vw,68px)}.vl-photo{height:425px}.vl-sticker{right:2px;width:88px;height:88px;font-size:8px}.vl-photo-tag{left:8px;bottom:14px}.vl-section{padding:62px 0}.vl-services{grid-template-columns:1fr}.vl-service{min-height:215px}.vl-split{border-radius:22px;padding:22px}.vl-review-cards{grid-template-columns:1fr}.vl-social-photo{height:300px}.vl-emergency{align-items:flex-start;flex-direction:column}.vl-cta{border-radius:22px}.vl-proof{gap:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+<script src="js/app.js" defer></script>
 </head>
 <body>
-<main>
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-txt">
-        <span class="etiqueta rv"><i data-pata></i><span id="ola">Centro Veterinário em Belém/PA</span></span>
-        <h1 class="rv d1">Aqui seu pet é <span class="realce">família.</span></h1>
-        <p class="rv d2">Consultas, cirurgias, internação 24h, vacinas e pet shop com o carinho de quem entende que ele não é “só um bicho”. Agende em menos de 1 minuto.</p>
-        <div class="hero-cta rv d3">
-          <a class="btn btn-lg btn-pata" href="agenda.html?tipo=consulta"><i data-ic="calendar"></i>Agendar consulta<i data-pata></i></a>
-          <a class="btn btn-lg btn-linha" href="meus-pets.html"><i data-ic="syringe"></i>Ver carteirinha</a>
-        </div>
-        <div class="hero-provas rv d4">
-          <div class="prova"><b><span data-count="4.8">4,8</span></b><span><span class="estrelas"><i data-ic="star"></i><i data-ic="star"></i><i data-ic="star"></i><i data-ic="star"></i><i data-ic="star"></i></span><small>288 avaliações no Google</small></span></div>
-          <div class="prova"><span class="bola verde" style="width:46px;height:46px;border-radius:16px;display:grid;place-items:center"><i data-ic="bed"></i></span><span><b style="font-size:1.4rem">24h</b><small>internação</small></span></div>
-          <div class="prova"><span class="bola sol" style="width:46px;height:46px;border-radius:16px;display:grid;place-items:center"><i data-ic="clock"></i></span><span><b style="font-size:1.4rem">Seg a sáb</b><small>atendimento</small></span></div>
-        </div>
-      </div>
-      <div class="hero-foto rv d2">
-        <div class="hero-blob"></div>
-        <div class="hero-blob b2"></div>
-        <div class="hero-img"><img src="img/hero.webp" alt="Corgi e poodle felizes entre girassóis" fetchpriority="high"></div>
-        <div class="flutuante f1"><span class="bola verde"><i data-ic="syringe"></i></span><span id="flu-vac">Vacinas em dia<small>lembrete automático</small></span></div>
-        <div class="flutuante f2"><span class="bola sol"><i data-ic="heart"></i></span><span>Carinho em<br>cada consulta<small>do focinho ao rabo</small></span></div>
-        <div class="flutuante f3"><i data-mascote></i><span>Rabinho<br>abanando!</span></div>
-      </div>
-    </div>
-  </section>
-
-  <div class="faixa" aria-hidden="true"><div class="faixa-trilho">
-    <span>Consultas <i data-pata></i> Cirurgias <i data-pata></i> Internação 24h <i data-pata></i> Vacinas <i data-pata></i> Banho &amp; tosa <i data-pata></i> Pet shop <i data-pata></i></span>
-    <span>Consultas <i data-pata></i> Cirurgias <i data-pata></i> Internação 24h <i data-pata></i> Vacinas <i data-pata></i> Banho &amp; tosa <i data-pata></i> Pet shop <i data-pata></i></span>
-  </div></div>
-
-  <section class="secao">
-    <div class="wrap">
-      <div class="secao-cab rv">
-        <span class="etiqueta"><i data-pata></i>O que fazemos</span>
-        <h2>Tudo que seu pet precisa, <span class="realce">num só lugar.</span></h2>
-        <p>Da primeira vacina ao check-up do vovô de quatro patas. E quando aperta, a internação funciona 24 horas.</p>
-      </div>
-      <div class="grade-serv">
-        <a class="serv rv" href="servicos.html"><span class="bola verde"><i data-ic="steth"></i></span><h3>Consultas</h3><p>Clínica geral, dermatologia, check-up sênior e atendimento para gatos.</p><span class="link-seta">Ver consultas<i data-ic="arrow"></i></span><i data-pata class="pata-canto"></i></a>
-        <a class="serv rv d1" href="agenda.html?tipo=vacina"><span class="bola sol"><i data-ic="syringe"></i></span><h3>Vacinas</h3><p>Protocolo completo para cães e gatos, com lembrete da próxima dose.</p><span class="link-seta">Agendar vacina<i data-ic="arrow"></i></span><i data-pata class="pata-canto"></i></a>
-        <a class="serv rv d2" href="servicos.html"><span class="bola pet"><i data-ic="pulse"></i></span><h3>Cirurgias</h3><p>Centro cirúrgico com monitoramento e acompanhamento no pós-operatório.</p><span class="link-seta">Saiba mais<i data-ic="arrow"></i></span><i data-pata class="pata-canto"></i></a>
-        <a class="serv rv" href="emergencia.html"><span class="bola coral"><i data-ic="bed"></i></span><h3>Internação 24h</h3><p>Equipe de plantão dia e noite, com boletim para o tutor.</p><span class="link-seta">Emergência<i data-ic="arrow"></i></span><i data-pata class="pata-canto"></i></a>
-        <a class="serv rv d1" href="banho-tosa.html"><span class="bola pet"><i data-ic="droplet"></i></span><h3>Banho &amp; tosa</h3><p>Banho cheiroso, tosa do jeitinho que você pede e acompanhamento ao vivo.</p><span class="link-seta">Ver preços<i data-ic="arrow"></i></span><i data-pata class="pata-canto"></i></a>
-        <a class="serv rv d2" href="servicos.html"><span class="bola sol"><i data-ic="bag"></i></span><h3>Pet shop</h3><p>Rações, petiscos, acessórios e medicamentos indicados pela equipe.</p><span class="link-seta">Conhecer<i data-ic="arrow"></i></span><i data-pata class="pata-canto"></i></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="secao fundo-branco">
-    <div class="wrap split">
-      <div class="foto-pilha rv">
-        <div class="foto-arred" style="aspect-ratio:1.25"><img src="img/amigos.webp" alt="Gato e cachorro deitados juntos na grama" loading="lazy"></div>
-        <div class="mini"><img src="img/gato-consulta.webp" alt="Gato branco no colo da veterinária" loading="lazy"></div>
-      </div>
-      <div class="rv d1">
-        <span class="etiqueta"><i data-pata></i>Cães e gatos</span>
-        <h2>Cada um do seu jeito, <span class="realce">cada um no seu tempo.</span></h2>
-        <p style="color:var(--suave);font-size:1.1rem">Cachorro gosta de festa, gato gosta de calma. Por isso o atendimento é pensado para cada espécie.</p>
-        <ul class="lista-check">
-          <li><i data-ic="check"></i><span>Consulta felina com manejo gentil e sem pressa</span></li>
-          <li><i data-ic="check"></i><span>Petisco liberado (com autorização do tutor) para deixar a visita mais leve</span></li>
-          <li><i data-ic="check"></i><span>Explicação clara do diagnóstico e do tratamento, sem “veterinês”</span></li>
-          <li><i data-ic="check"></i><span>Retorno incluso em até 15 dias após a consulta</span></li>
-        </ul>
-        <a class="btn btn-pet" href="servicos.html">Conhecer os serviços<i data-ic="arrow"></i></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="secao">
-    <div class="wrap split inv">
-      <div class="rv d1" id="cart-home"></div>
-      <div class="rv">
-        <span class="etiqueta"><i data-pata></i>Carteirinha digital</span>
-        <h2>A vacina do seu pet <span class="realce">nunca mais atrasa.</span></h2>
-        <p style="color:var(--suave);font-size:1.1rem">Cadastre seus pets e acompanhe cada dose: o que já foi aplicado, o que vence logo e o que está atrasado.</p>
-        <ul class="lista-check">
-          <li><i data-ic="check"></i><span>Foto, espécie e idade de cada pet</span></li>
-          <li><i data-ic="check"></i><span>Próximas doses com aviso de vencimento</span></li>
-          <li><i data-ic="check"></i><span>Lembrete direto no seu Google Agenda</span></li>
-        </ul>
-        <a class="btn btn-pata" href="meus-pets.html"><i data-ic="paw"></i>Abrir meus pets<i data-pata></i></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="secao fundo-menta">
-    <div class="wrap">
-      <div class="secao-cab centro rv">
-        <span class="etiqueta" style="background:#fff"><i data-pata></i>Como funciona</span>
-        <h2>Agendar é mais fácil que dar petisco.</h2>
-      </div>
-      <div class="trilha" aria-hidden="true"><i data-pata></i><i data-pata></i><i data-pata></i><i data-pata></i><i data-pata></i><i data-pata></i><i data-pata></i></div>
-      <div class="passos">
-        <div class="passo rv"><span class="num">1</span><h3>Escolha o tipo</h3><p>Consulta, vacina ou banho. Cada um com seus profissionais e horários.</p></div>
-        <div class="passo rv d1"><span class="num">2</span><h3>Pet, dia e hora</h3><p>Selecione o pet, o dia no calendário e um horário livre.</p></div>
-        <div class="passo rv d2"><span class="num">3</span><h3>Pronto, com lembrete</h3><p>Confirme e adicione ao Google Agenda com um toque. A gente lembra você.</p></div>
-      </div>
-      <p style="text-align:center;margin-top:44px" class="rv"><a class="btn btn-lg btn-sol" href="agenda.html"><i data-ic="calendar"></i>Fazer um agendamento</a></p>
-    </div>
-  </section>
-
-  <section class="secao">
-    <div class="wrap split">
-      <div class="rv">
-        <span class="etiqueta"><i data-pata></i>Planos de saúde pet</span>
-        <h2>Cuidado o ano todo, <span class="realce">sem susto no bolso.</span></h2>
-        <p style="color:var(--suave);font-size:1.1rem">Consultas, vacinas e banhos com mensalidade fixa. Compare os planos e simule a adesão.</p>
-        <a class="btn btn-pet" href="planos.html">Comparar planos<i data-ic="arrow"></i></a>
-        <p style="font-size:.85rem;color:var(--suave);margin-top:14px">Planos e valores de exemplo para esta demonstração.</p>
-      </div>
-      <div class="planos mini-planos">
-        <div class="plano rv" style="padding:24px 18px"><span class="bola verde" style="display:grid;place-items:center"><i data-ic="shield"></i></span><h3 style="font-size:1.3rem">Essencial</h3><div class="preco" style="margin:6px 0 0"><b style="font-size:2rem">69,90</b><small>/mês</small></div></div>
-        <div class="plano destaque rv d1" style="padding:24px 18px"><span class="fita" style="font-size:.85rem">Mais escolhido</span><span class="bola sol" style="display:grid;place-items:center"><i data-ic="heart"></i></span><h3 style="font-size:1.3rem">Mais Saúde</h3><div class="preco" style="margin:6px 0 0"><b style="font-size:2rem">119,90</b><small>/mês</small></div></div>
-        <div class="plano rv d2" style="padding:24px 18px"><span class="bola pet" style="display:grid;place-items:center"><i data-ic="users"></i></span><h3 style="font-size:1.3rem">Família</h3><div class="preco" style="margin:6px 0 0"><b style="font-size:2rem">189,90</b><small>/mês</small></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="secao fundo-branco">
-    <div class="wrap">
-      <div class="secao-cab centro rv">
-        <span class="etiqueta"><i data-pata></i>Quem confia</span>
-        <h2>Tutores felizes, pets mais ainda.</h2>
-        <div class="nota-google"><b>4,8</b><span><span class="estrelas"><i data-ic="star"></i><i data-ic="star"></i><i data-ic="star"></i><i data-ic="star"></i><i data-ic="star"></i></span><small style="font-weight:700;color:var(--suave)">288 avaliações no Google</small></span></div>
-      </div>
-      <div class="depos" id="depos"></div>
-      <p style="text-align:center;font-size:.85rem;color:var(--suave);margin-top:50px">Depoimentos ilustrativos para esta demonstração. A nota 4,8 e as 288 avaliações são do perfil público da Vet Life no Google.</p>
-    </div>
-  </section>
-
-  <section class="secao" style="padding-bottom:40px">
-    <div class="wrap">
-      <div class="faixa-em rv">
-        <span class="bola" style="display:grid;place-items:center"><i data-ic="siren"></i></span>
-        <div><h2>Seu pet passou mal agora?</h2><p>Veja o passo a passo de primeiros socorros enquanto vem para cá. A internação funciona 24h.</p></div>
-        <a class="btn btn-branco btn-lg" href="emergencia.html" style="--fg:var(--coral-e)"><i data-ic="siren"></i>Abrir emergência</a>
-        <i data-pata></i>
-      </div>
-    </div>
-  </section>
-
-  <section class="secao" style="padding-top:60px">
-    <div class="wrap">
-      <div class="cta-final rv">
-        <div class="txt">
-          <span class="etiqueta" style="background:rgba(255,255,255,.12);color:#fff"><i data-pata></i>Bora cuidar?</span>
-          <h2>O seu melhor amigo merece o melhor cuidado.</h2>
-          <p style="font-size:1.1rem;opacity:.9">Escolha o dia, o horário e o profissional. O resto é com a gente.</p>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
-            <a class="btn btn-sol btn-lg" href="agenda.html"><i data-ic="calendar"></i>Agendar agora</a>
-            <button class="btn btn-lg" style="--bg:rgba(255,255,255,.12)" data-chat><i data-ic="message"></i>Tirar uma dúvida</button>
-          </div>
-        </div>
-        <div class="foto"><img src="img/tutora.webp" alt="Tutora dando um beijo no seu poodle" loading="lazy"><i data-mascote></i></div>
-      </div>
-    </div>
-  </section>
+<div class="vl-topnote">Demonstração visual · Confirme horários, serviços e valores diretamente com a Vet Life</div>
+<main class="vl-home">
+  <section class="vl-hero"><div class="vl-wrap vl-hero-grid"><div><span class="vl-kicker">Centro Veterinário · Belém/PA</span><h1 class="vl-serif">Cuidado que faz o <em>rabinho</em> voltar a abanar.</h1><p class="vl-lead">Consultas, vacinas e serviços veterinários com atenção ao jeito de cada pet e explicações que deixam você mais seguro para cuidar.</p><div class="vl-actions"><a class="vl-btn" href="agenda.html?demo=1&amp;tipo=consulta">Agendar consulta ↗</a><a class="vl-btn vl-btn-alt" href="emergencia.html?demo=1">Preciso de orientação</a></div><div class="vl-proof"><div class="vl-proof-item"><span class="vl-stars">★★★★★</span><span><b>4,8 no Google</b><small><a style="color:inherit" href="https://www.google.com/maps/search/?api=1&amp;query=Vet+Life+Centro+Veterinario+Belem" target="_blank" rel="noopener">Ver ficha e avaliações ↗</a></small></span></div><div class="vl-proof-item"><span style="font-size:22px">♡</span><span><b>Belém/PA</b><small>Tv. Padre Eutíquio · Batista Campos</small></span></div></div></div><div class="vl-portrait"><div class="vl-photo"><img src="img/hero.webp" alt="Dois cães sorrindo em um jardim" fetchpriority="high"></div><div class="vl-sticker">Eles são<br>família</div><div class="vl-photo-tag"><strong>Do focinho ao rabo</strong>Um cuidado de cada vez.</div></div></div></section>
+  <div class="vl-ribbon"><div class="vl-wrap vl-ribbon-in"><span>Consultas</span><span>Vacinas</span><span>Cirurgias</span><span>Banho &amp; tosa</span><span>Cuidado para cães e gatos</span></div></div>
+  <section class="vl-section"><div class="vl-wrap"><div class="vl-heading"><div><span class="vl-kicker">Serviços</span><h2 class="vl-serif">Tudo começa com o cuidado certo.</h2></div><p>Escolha o que seu pet precisa hoje. Se estiver em dúvida, fale com a equipe e explique a situação.</p></div><div class="vl-services">
+    <a class="vl-service" href="servicos.html?demo=1"><div><small>Saúde e prevenção</small><h3>Consultas</h3><p>Orientação veterinária para rotina, sintomas e acompanhamento.</p></div><span class="vl-more">Conhecer serviços ↗</span></a>
+    <a class="vl-service" href="agenda.html?demo=1&amp;tipo=vacina"><div><small>Proteção</small><h3>Vacinas</h3><p>Organize as doses e tire dúvidas sobre o calendário do seu pet.</p></div><span class="vl-more">Agendar vacina ↗</span></a>
+    <a class="vl-service" href="servicos.html?demo=1"><div><small>Bem-estar</small><h3>Banho &amp; tosa</h3><p>Cuidados de higiene com atenção ao conforto do seu cão ou gato.</p></div><span class="vl-more">Ver opções ↗</span></a>
+    <a class="vl-service" href="emergencia.html?demo=1"><div><small>Precisa de ajuda?</small><h3>Orientação para urgências</h3><p>Veja como encontrar a equipe e quais informações separar ao ligar.</p></div><span class="vl-more">Ver contatos ↗</span></a>
+  </div></div></section>
+  <section class="vl-section" style="padding-top:0"><div class="vl-wrap vl-split"><div><span class="vl-kicker">Uma visita mais tranquila</span><h2 class="vl-serif">Cada pet tem seu próprio jeito.</h2><p>Uma boa experiência começa com escuta. Conte o que mudou, quando começou e como seu pet está agindo; essas informações ajudam a equipe na conversa.</p><ul class="vl-checks"><li>Orientações em linguagem simples, sem complicar.</li><li>Espaço para falar sobre a rotina do seu pet.</li><li>Próximo passo explicado antes de você decidir.</li></ul><a class="vl-btn" href="sobre.html?demo=1">Conhecer a equipe ↗</a></div><div class="vl-vacc-card"><div class="vl-vacc-head"><span>EXPERIÊNCIA DIGITAL</span><span style="color:#bd8357">DEMO</span></div><div class="vl-vacc-pet"><img src="img/pet-luna.webp" alt="Gata Luna, perfil de exemplo"><div><strong>Luna</strong><small>Carteirinha demonstrativa</small></div></div><div class="vl-vacc-row"><span>Vacina múltipla</span><b>Registro de exemplo</b></div><div class="vl-vacc-row"><span>Próxima dose</span><b>Agendar lembrete</b></div><div class="vl-vacc-row"><span>Histórico</span><b>Ver carteirinha ↗</b></div><p style="font-size:10px;color:var(--vl-muted);line-height:1.6;margin-bottom:0">Perfil e dados fictícios nesta demonstração. Nenhum dado de paciente é enviado.</p></div></div></section>
+  <section class="vl-section vl-google"><div class="vl-wrap"><div class="vl-heading"><div><span class="vl-kicker">Reputação e confiança</span><h2 class="vl-serif">Uma escolha mais tranquila para quem cuida.</h2></div><p>A nota e as avaliações podem mudar. Consulte a ficha pública do Google para ver o conteúdo mais recente.</p></div><div class="vl-review-layout"><div class="vl-google-card"><div><strong>4,8</strong><div class="vl-stars">★★★★★</div><small style="display:block;color:var(--vl-muted);font-size:10px;margin-top:6px">Nota exibida em diretórios públicos</small></div><a href="https://www.google.com/maps/search/?api=1&amp;query=Vet+Life+Centro+Veterinario+Belem" target="_blank" rel="noopener">Abrir avaliações no Google ↗</a></div><div><div class="vl-review-cards"><article class="vl-review"><span class="vl-stars">★★★★★</span><q>Exemplo de relato sobre uma consulta acolhedora e explicações claras.</q><small>Relato ilustrativo · nome não real</small></article><article class="vl-review"><span class="vl-stars">★★★★★</span><q>Exemplo de relato sobre atenção ao pet e orientação para o tutor.</q><small>Relato ilustrativo · nome não real</small></article></div><p class="vl-demo-note">Depoimentos fictícios usados apenas para demonstrar o layout. Substituir por avaliações autorizadas antes de apresentar como prova social.</p></div></div></div></section>
+  <section class="vl-section"><div class="vl-wrap vl-social"><div><span class="vl-kicker">Acompanhe a Vet Life</span><h2 class="vl-serif">Mais cuidado também aparece no dia a dia.</h2><p>Veja novidades, orientações e registros no perfil público da clínica. Confira se os dados e o perfil continuam corretos antes de publicar.</p><a href="https://www.instagram.com/vetlifebelem/" target="_blank" rel="noopener">Instagram · @vetlifebelem ↗</a></div><a class="vl-social-photo" href="https://www.instagram.com/vetlifebelem/" target="_blank" rel="noopener" aria-label="Abrir o Instagram da Vet Life"><img src="img/amigos.webp" alt="Cão e gato juntos no jardim"></a></div></section>
+  <section class="vl-section"><div class="vl-wrap vl-faq"><div><span class="vl-kicker">Perguntas comuns</span><h2 class="vl-serif">Antes de vir, saiba o que fazer.</h2><p>Esta página é uma demonstração. Confirme horários, disponibilidade de atendimento e serviços diretamente com a clínica.</p></div><div><details><summary>Como marco uma consulta?</summary><p>Use o botão de agendamento para explorar o fluxo demonstrativo. Para confirmar uma consulta real, fale diretamente com a Vet Life.</p></details><details><summary>O que devo informar sobre meu pet?</summary><p>Conte os sintomas, quando começaram, medicamentos e mudanças de comportamento. Em uma urgência, ligue para a clínica antes de se deslocar.</p></details><details><summary>Posso consultar o calendário de vacinas?</summary><p>Sim. A carteirinha digital desta amostra usa dados fictícios e serve para demonstrar uma experiência de acompanhamento.</p></details></div></div></section>
+  <section class="vl-section" style="padding-top:0"><div class="vl-wrap"><div class="vl-emergency"><div><span class="vl-kicker" style="color:#713f32">Precisa de ajuda agora?</span><h2 class="vl-serif">Fale com a equipe antes de sair.</h2><p>Descreva o que aconteceu e confirme o atendimento disponível. Em caso de risco imediato, procure orientação veterinária sem esperar pelo site.</p></div><a class="vl-btn vl-btn-alert" href="contato.html?demo=1">Ver contato da clínica ↗</a></div></div></section>
+  <section class="vl-section" style="padding-top:0"><div class="vl-wrap"><div class="vl-cta"><div><span class="vl-kicker">Seu pet conta com você</span><h2 class="vl-serif">Vamos cuidar do próximo passo juntos.</h2><p>Agende uma consulta, veja as opções de serviço ou converse com a equipe da Vet Life em Belém.</p></div><div style="display:grid;gap:10px"><a class="vl-btn" style="background:var(--vl-lime);border-color:var(--vl-lime);color:var(--vl-ink)" href="agenda.html?demo=1&amp;tipo=consulta">Agendar consulta ↗</a><a class="vl-btn vl-btn-alt" style="border-color:#ffffff55;color:white" href="https://www.instagram.com/vetlifebelem/" target="_blank" rel="noopener">Instagram ↗</a></div></div></div></section>
 </main>
-
 <script src="js/app.js"></script>
-<script>
-(function () {
-  if (!window.VL || !VL.auth.user()) return;
-  document.getElementById('ola').textContent = 'Olá, ' + VL.auth.primeiroNome() + '! Bem-vindo à Vet Life';
-  var pets = VL.db.get('pets');
-  if (pets[0]) {
-    document.getElementById('cart-home').innerHTML = VL.carteira(pets[0], false);
-    var v = VL.vac.proxima(pets[0].id);
-    if (v) document.getElementById('flu-vac').innerHTML = VL.esc(v.nome.split(' (')[0]) + ' · ' + VL.esc(pets[0].nome) + '<small>' + VL.vac.status(v).t.toLowerCase() + '</small>';
-  }
-  document.getElementById('depos').innerHTML = VL.db.get('depoimentos').map(function (d, i) {
-    return '<div class="depo rv d' + (i + 1) + '"><span class="aspas">“</span><span class="estrelas">' + VL.icon('star') + VL.icon('star') + VL.icon('star') + VL.icon('star') + VL.icon('star') + '</span>' +
-      '<blockquote>' + VL.esc(d.texto) + '</blockquote><div class="depo-pe"><img class="pet-av" src="' + d.foto + '" alt="" loading="lazy"><span><b>' + VL.esc(d.nome) + '</b><small>tutor(a) de ' + VL.esc(d.pet) + '</small></span></div></div>';
-  }).join('');
-})();
-</script>
 </body>
 </html>

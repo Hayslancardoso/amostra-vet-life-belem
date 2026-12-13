@@ -44,7 +44,7 @@
     logout: function () { localStorage.removeItem(LS_USER); location.href = 'login.html'; },
     primeiroNome: function () { var u = auth.user(); return u ? u.nome.split(' ')[0] : ''; },
     guard: function () {
-      if (page === 'login.html') return true;
+      if (page === 'login.html' || page === 'index.html') return true;
       if (qs.get('demo') === '1' && !auth.user()) auth.login('Hayslan', 'demo@exemplo.com', qs.get('perfil') || 'tutor');
       if (!auth.user()) { location.replace('login.html?volta=' + encodeURIComponent(page + location.search)); return false; }
       return true;
@@ -398,19 +398,20 @@
   var NAV =[['index.html', 'Início'], ['servicos.html', 'Serviços'], ['banho-tosa.html', 'Banho & tosa'], ['planos.html', 'Planos'], ['meus-pets.html', 'Meus pets'], ['sobre.html', 'Equipe'], ['contato.html', 'Contato']];
   function header() {
     var u = auth.user();
-    var links = NAV.map(function (n) { return '<a href="' + n[0] + '"' + (page === n[0] ? ' class="on" aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('');
+    var demoHref = function (h) { return (page === 'index.html' || qs.get('demo') === '1') && h !== 'index.html' ? h + '?demo=1' : h; };
+    var links = NAV.map(function (n) { return '<a href="' + demoHref(n[0]) + '"' + (page === n[0] ? ' class="on" aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('');
     var h = document.createElement('header'); h.className = 'topo';
     h.innerHTML = '<div class="topo-in">' +
       '<a class="marca" href="index.html" aria-label="Vet Life, página inicial"><img src="img/logo-mark.png" alt="" width="46" height="46"><span><b>Vet Life</b><small>Centro Veterinário · Belém</small></span></a>' +
       '<nav class="nav" aria-label="Principal">' + links + '</nav>' +
-      '<div class="topo-acoes"><a class="btn btn-sol btn-sm" href="agenda.html">' + icon('calendar') + 'Agendar</a>' +
+      '<div class="topo-acoes"><a class="btn btn-sol btn-sm" href="' + demoHref('agenda.html') + '">' + icon('calendar') + 'Agendar</a>' +
       '<button class="usuario" aria-haspopup="true" aria-expanded="false"><span class="ini">' + esc((u && u.nome ? u.nome : 'V').charAt(0).toUpperCase()) + '</span><span class="nm">' + esc(auth.primeiroNome()) + '</span>' + icon('down') + '</button>' +
       '<div class="user-pop" role="menu"><p><b>' + esc(u ? u.nome : '') + '</b><small>' + esc(u ? u.email : '') + '</small></p>' +
-      '<a href="painel.html">' + icon('home') + 'Meu painel</a><a href="meus-pets.html">' + icon('paw') + 'Meus pets e vacinas</a><a href="agenda.html">' + icon('calendar') + 'Agendar</a><a href="emergencia.html" class="em">' + icon('siren') + 'Emergência</a>' +
+      '<a href="' + demoHref('painel.html') + '">' + icon('home') + 'Meu painel</a><a href="' + demoHref('meus-pets.html') + '">' + icon('paw') + 'Meus pets e vacinas</a><a href="' + demoHref('agenda.html') + '">' + icon('calendar') + 'Agendar</a><a href="' + demoHref('emergencia.html') + '" class="em">' + icon('siren') + 'Emergência</a>' +
       '<button class="sair">' + icon('logout') + 'Sair</button></div>' +
       '<button class="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button></div></div>' +
-      '<div class="menu-mobile"><nav>' + links + '<a href="painel.html"' + (page === 'painel.html' ? ' class="on"' : '') + '>Meu painel</a><a href="agenda.html"' + (page === 'agenda.html' ? ' class="on"' : '') + '>Agendar</a></nav>' +
-      '<div class="mm-pe"><a class="btn btn-em" href="emergencia.html">' + icon('siren') + 'Emergência</a><button class="btn btn-linha sair">' + icon('logout') + 'Sair</button></div>' + pata('mm-pata') + '</div>';
+      '<div class="menu-mobile"><nav>' + links + '<a href="' + demoHref('painel.html') + '"' + (page === 'painel.html' ? ' class="on"' : '') + '>Meu painel</a><a href="' + demoHref('agenda.html') + '"' + (page === 'agenda.html' ? ' class="on"' : '') + '>Agendar</a></nav>' +
+      '<div class="mm-pe"><a class="btn btn-em" href="' + demoHref('emergencia.html') + '">' + icon('siren') + 'Emergência</a><button class="btn btn-linha sair">' + icon('logout') + 'Sair</button></div>' + pata('mm-pata') + '</div>';
     document.body.prepend(h);
     var burger = h.querySelector('.burger');
     burger.addEventListener('click', function () { var o = document.body.classList.toggle('menu-aberto'); burger.setAttribute('aria-expanded', o); });
